@@ -15,6 +15,7 @@ svg{display:block;flex:none}
 #top div{max-width:680px;margin:auto;height:56px;padding:0 16px;display:flex;align-items:center}
 h1{font-size:26px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}.sub h1{font-size:17px;flex:1;text-align:center;padding-right:44px;letter-spacing:0}
 #back{border:0;background:none;padding:0;width:44px;margin-left:-10px;color:var(--ink)}.sub h1{padding-right:34px}
+#demo{margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pink);color:#17181f;font-size:15px;font-weight:500;padding:0 max(16px,calc(50vw - 324px))}#demo button{border:0;background:none;color:#1f2f86;font-weight:700;font-size:15px;min-height:44px;padding:0}
 main{max-width:680px;margin:auto;padding:4px 16px calc(104px + var(--safe))}main>section{animation:in .18s ease-out}
 @keyframes in{from{opacity:.3;transform:translateY(6px)}}#bill{animation-name:side}@keyframes side{from{opacity:.3;transform:translateX(24px)}}
 h2{font-size:17px;margin:28px 0 10px;line-height:1.25;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700}h2 .num{font-size:15px;font-weight:500;color:var(--soft)}
@@ -61,18 +62,19 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.steps li:last-child{border:0}.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--fill);color:var(--ink);font-weight:700;font-size:15px;display:grid;place-items:center}
 .steps svg{display:inline-block;vertical-align:-5px;color:var(--ink)}.full{width:100%;margin-top:12px}details{margin-top:12px}summary{min-height:48px;display:flex;align-items:center;color:var(--ink);font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"\2212"}
 </style></head><body>
-<header id="top"><div><button id="back" data-do="back" aria-label="Back" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><h1 id="title">Household bills</h1></div></header>
+<header id="top"><div><button id="back" data-do="back" aria-label="Back" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><h1 id="title">Household bills</h1></div><p id="demo" hidden><span>Demo with made-up bills</span><button data-do="leave">Close demo</button></p></header>
 <div id="msg" role="alert" hidden></div>
 <main>
 <section id="home"><div class="hero"><p id="sum">Opening your bills</p><div id="bars" role="img" hidden></div><dl id="figs" hidden></dl></div>
 <div id="blank" class="group" hidden><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg><h2>Snap your first bill</h2><p>Tap Snap below. The app reads the bill on this phone, you check it, then save it as a PDF.</p></div>
 <div id="wait"></div><div id="remind"></div><div id="recent"></div>
 <label class="btn" id="pickl" style="width:100%;margin-top:12px" hidden>Choose bill photos<input class="file" id="pick" type="file" accept="image/*" multiple></label>
-<button class="full" id="putl" data-do="setup" hidden>Put this app on the Home Screen</button></section>
+<button class="full" id="putl" data-do="setup" hidden>Put this app on the Home Screen</button>
+<button class="full" id="demol" data-do="demo">See a demo with 10 sample bills</button></section>
 <section id="bills" hidden><div class="seg"><button data-lv="table">Table</button><button data-lv="cards">Bills</button></div><div class="two" style="grid-template-columns:minmax(0,1fr) 112px;margin-top:12px"><input id="q" type="search" placeholder="Search item, shop or tag" aria-label="Search bills"><select id="year" aria-label="Year"></select></div><div id="chips" class="chips"></div><div id="list"></div></section>
 <section id="print" hidden><div class="card pad two" style="margin-top:0"><label>Period<select id="p-when"></select></label><label>Category<select id="p-cat"></select></label><label class="wide">Print by<select id="p-sort"><option value="date">Date, oldest first</option><option value="new">Date, newest first</option><option value="category">Category</option><option value="amount">Amount, highest first</option></select></label><button class="main wide" data-do="printlist">Print or save PDF</button><button data-do="excel">Excel file</button><button data-do="allpdf">Bills with photos</button><p class="soft wide">On iPhone, choose Print or Save to Files in the menu that opens.</p></div>
 <h2>Print preview</h2><div class="card sheet" id="sheet" style="margin-top:0"></div>
-<h2>Backup</h2><div class="card pad" style="margin-top:0"><p id="backed" class="soft"></p><div class="two" style="margin-top:14px"><button data-do="backup">Back up all bills</button><label class="btn">Restore<input class="file" data-restore type="file" accept=".json,application/json" aria-label="Restore a backup"></label></div></div></section>
+<div id="backbox"><h2>Backup</h2><div class="card pad" style="margin-top:0"><p id="backed" class="soft"></p><div class="two" style="margin-top:14px"><button data-do="backup">Back up all bills</button><label class="btn">Restore<input class="file" data-restore type="file" accept=".json,application/json" aria-label="Restore a backup"></label></div></div></div></section>
 <section id="warr" hidden></section>
 <section id="setup" hidden></section>
 <section id="warr" hidden></section>
@@ -101,14 +103,16 @@ const clean=j=>({shop:str(j.shop,120),date:okDate(j.date),bill_no:str(j.bill_no,
  items:(Array.isArray(j.items)?j.items:[]).slice(0,300).map(i=>({name:str(i?.name,200)||'Item not readable',category:CATS.includes(i?.category)?i.category:'Other',qty:num(i?.qty),unit:str(i?.unit,20),amount:num(i?.amount)??0,warranty_until:okDate(i?.warranty_until)})),
  adjustments:(Array.isArray(j.adjustments)?j.adjustments:[]).slice(0,30).map(a=>({label:str(a?.label,80)||'Adjustment',amount:num(a?.amount)??0})).filter(a=>a.amount),
  tags:[...new Set((Array.isArray(j.tags)?j.tags:[]).map(t=>str(t,30).toLowerCase()).filter(Boolean))].slice(0,8),notes:str(j.notes,500)});
-const mem={get:k=>{try{return JSON.parse(localStorage.getItem('hb-'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('hb-'+k,JSON.stringify(v))}catch{}}};
+/* ?demo runs the same app on made-up bills in a separate database, so real bills are never read or changed there */
+const DEMO=new URLSearchParams(location.search).has('demo'),DB=DEMO?'household-bills-demo':'household-bills',KEY=k=>(DEMO&&k!=='reader'?'hb-demo-':'hb-')+k;
+const mem={get:k=>{try{return JSON.parse(localStorage.getItem(KEY(k)))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(KEY(k),JSON.stringify(v))}catch{}}};
 let bills=[],loaded=false,open=null,draft=null,confirmDel=false,failed=[],setup=false;
 const st={tab:'home',q:'',year:null,cat:'',pw:'',pc:'',ps:'date',lv:mem.get('lv')||'table',ls:'no',ld:1},busy=new Map();
 const get=id=>bills.find(b=>b.id===id),body=b=>{const {id,...r}=b;return r};
 let hush;const say=(t,retry)=>{clearTimeout(hush);$('msg').hidden=!t;$('msg').textContent=t||'';if(!t)return;const b=document.createElement('button');b.textContent=retry?'Try again':'OK';b.dataset.do=retry?'retry':'ok';$('msg').append(b);if(t==='Bill saved.')hush=setTimeout(()=>say(''),3500)};
 
 /* storage: everything stays in this phone's own database */
-let opening;const idb=()=>opening??=new Promise((r,j)=>{const q=indexedDB.open('household-bills',1);q.onupgradeneeded=()=>{q.result.createObjectStore('bills',{keyPath:'id'});q.result.createObjectStore('files',{keyPath:'id'})};q.onsuccess=()=>{q.result.onclose=q.result.onversionchange=()=>{q.result.close();opening=null};r(q.result)};q.onerror=()=>{opening=null;j(q.error)}});
+let opening;const idb=()=>opening??=new Promise((r,j)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{q.result.createObjectStore('bills',{keyPath:'id'});q.result.createObjectStore('files',{keyPath:'id'})};q.onsuccess=()=>{q.result.onclose=q.result.onversionchange=()=>{q.result.close();opening=null};r(q.result)};q.onerror=()=>{opening=null;j(q.error)}});
 const tx=async(store,mode,f)=>{const d=await idb();return new Promise((r,j)=>{const t=d.transaction(store,mode),q=f(t.objectStore(store));t.oncomplete=()=>r(q.result);t.onabort=t.onerror=()=>j(t.error||q.error)})};
 const newId=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(x=>pad(x.toString(36))).join('');
 const db={set:(id,d)=>tx('bills','readwrite',s=>s.put({...d,id})),delete:id=>tx('bills','readwrite',s=>s.delete(id)),all:()=>tx('bills','readonly',s=>s.getAll())};
@@ -215,7 +219,7 @@ const rowSum=r=>sums(r.map(x=>({total:x.amount,currency:x.b.currency})));
 const oneCur=r=>new Set(r.map(x=>x.b.currency)).size<2?(r[0]?.b.currency||'RM'):'';
 const plain=n=>amt(n,'~').replace('~ ','');
 const listPdf=r=>make(async add=>{const W=1240,H=1754,F='"Hanken Grotesk",system-ui,sans-serif',cur=oneCur(r);let c,x,y,t,n=0;const pages=[];
- const head=()=>{n++;c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#1f2f86';x.font='700 44px '+F;x.fillText('Household bills',70,100);x.font='400 26px '+F;x.fillText([when(),st.pc].filter(Boolean).join(', ')+'   Printed '+day(today()),70,142);x.textAlign='right';x.fillText('Page '+n,1170,142);x.textAlign='left';
+ const head=()=>{n++;c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#1f2f86';x.font='700 44px '+F;x.fillText(DEMO?'Household bills demo':'Household bills',70,100);x.font='400 26px '+F;x.fillText([when(),st.pc].filter(Boolean).join(', ')+'   Printed '+day(today()),70,142);x.textAlign='right';x.fillText('Page '+n,1170,142);x.textAlign='left';
   x.font='700 24px '+F;x.fillText('No',70,206);x.fillText('Date',140,206);x.fillText('Item details',320,206);x.textAlign='right';x.fillText('Qty',820,206);x.fillText('Amount'+(cur?` (${cur})`:''),990,206);x.textAlign='left';x.fillText('Category',1020,206);x.fillRect(70,222,1100,3);y=260;t=['Household bills '+when()];pages.push([c,t])};
  head();r.forEach((q,i)=>{x.font='500 24px '+F;const a=wrapText(x,q.name,430);x.font='400 21px '+F;const s=wrapText(x,q.b.shop,430),k=wrapText(x,q.cat,150),h=Math.max(a.length*32+s.length*28,k.length*28)+22;if(y+h>H-80)head();
   x.fillStyle='#23232b';x.font='400 24px '+F;x.fillText(String(i+1),70,y);x.fillText(q.b.date?day(q.b.date):'No date',140,y);x.textAlign='right';x.fillText(q.qty.replace('Qty ',''),820,y);x.fillText(cur?plain(q.amount):amt(q.amount,q.b.currency),990,y);x.textAlign='left';x.font='400 22px '+F;k.forEach((l,j)=>x.fillText(l,1020,y+j*28));
@@ -254,9 +258,9 @@ const render=()=>{
  put('year',ys.map(y=>`<option>${esc(y)}</option>`).join('')+'<option value="">All years</option>');$('year').value=st.year||'';
  const y=inYear();put('sum',bills.some(isOk)?`${st.year?'Spent in '+esc(st.year):'Spent in total'}<b class="num">${esc(sums(y))}</b>`:'Nothing spent yet<b class="num">RM 0.00</b>');
  const mo=y.filter(b=>(b.date||'').startsWith(today().slice(0,7)));put('figs',`<div><dt>${st.year===today().slice(0,4)?'This month':'Average bill'}</dt><dd class="num">${esc(st.year===today().slice(0,4)?sums(mo):y.length?sums(y.map(b=>({...b,total:(b.total||0)/y.length}))):amt(0))}</dd></div><div><dt>Bills saved</dt><dd class="num">${y.length}</dd></div>`);$('figs').hidden=!y.length;
- $('blank').hidden=bills.length>0;$('putl').hidden=standalone;
+ $('blank').hidden=bills.length>0;$('putl').hidden=standalone||DEMO;$('demol').hidden=$('backbox').hidden=DEMO;$('demo').hidden=!DEMO;
  const bk=mem.get('backup'),fresh=bills.filter(b=>isOk(b)&&(!bk||(b.updated||b.created)>bk)).length;
- put('remind',fresh>=5?`<div class="card pad"><p>${fresh} bills are only on this phone. Keep a copy in Files or iCloud Drive.</p><button class="full" data-do="backup">Back up now</button></div>`:'');
+ put('remind',!DEMO&&fresh>=5?`<div class="card pad"><p>${fresh} bills are only on this phone. Keep a copy in Files or iCloud Drive.</p><button class="full" data-do="backup">Back up now</button></div>`:'');
  put('backed',`Your bills are kept only on this phone. A backup is one file with every bill and photo. ${bk?'Last backup: '+day(local(bk))+'.':'You have not made one yet.'}`);
  const cur=Object.entries(y.reduce((t,b)=>(t[b.currency]=(t[b.currency]||0)+1,t),{})).sort((a,b)=>b[1]-a[1])[0]?.[0],by=M.map((_,m)=>y.filter(b=>b.currency===cur&&b.date&&+b.date.slice(5,7)===m+1).reduce((s,b)=>s+(b.total||0),0)),top=Math.max(...by,1);
  $('bars').hidden=!st.year;put('bars',by.map((v,m)=>`<div class="${v?'':'none '}${st.year+'-'+pad(m+1)===today().slice(0,7)?'now':''}"><i style="height:calc((var(--h) - 26px)*${(Math.max(0,v)/top).toFixed(3)})"></i>${M[m][0]}</div>`).join(''));
@@ -332,6 +336,7 @@ const acts={back:()=>show(null),edit:()=>{draft=structuredClone(get(open));drawF
  keep:()=>saveBill(open,body(get(open))),
  fixdate:async()=>{const b=get(open),n={...body(b),date:turned(b.date,b.created)};b.status==='ok'?await saveBill(b.id,n):await write(b.id,n)},dateok:()=>{const b=get(open);return write(b.id,{...body(b),dateok:true})},
  backup:makeBackup,open:async()=>{const f=ready;ready=null;say('');if(f&&await save(f.name,f)&&/backup/.test(f.name)){mem.set('backup',f.when||new Date().toISOString());render()}},
+ demo:()=>location.assign('./?demo'),leave:()=>location.replace('./'),
  setup:()=>{setup=true;render();scrollTo(0,0)},skip:()=>{setup=false;mem.set('skip',1);fetchReader().catch(()=>{});render();scrollTo(0,0)},sharepage:()=>navigator.share({title:'Household bills',url:HERE}).catch(()=>{}),copy:async()=>{await navigator.clipboard.writeText(HERE);say('Address copied. Paste it into Safari.')},install:async()=>{prompter?.prompt();await prompter?.userChoice;prompter=null;render()},
  additem:()=>{draft.items.push({name:'',category:'Sundry',qty:1,unit:'',amount:'',warranty_until:null});drawForm()},addadj:()=>{draft.adjustments.push({label:'',amount:''});drawForm()},
  retry:()=>{const f=failed;failed=[];take(f)},
@@ -349,9 +354,13 @@ document.addEventListener('submit',async e=>{e.preventDefault();const id=open,d=
  const next={...body(b),...clean(d)};draft=null;show(id);
  try{await saveBill(id,next)}catch{if(open===id){draft=d;drawForm()}say('Not saved. Tap Save bill again.')}});
 const shape=v=>({...clean(v),created:String(v.created||new Date().toISOString()),updated:str(v.updated,40),dateok:v.dateok===true,status:['ok','new'].includes(v.status)?v.status:'unread',error:str(v.error,300),photos:Array.isArray(v.photos)?v.photos.map(String):[],pdf:str(v.pdf,64),id:String(v.id)});
-const start=async()=>{setup=!standalone&&!mem.get('skip');render();
+/* every visit to the demo starts again from the same ten bills */
+const seed=async()=>{if(DB!=='household-bills-demo')return;await new Promise((r,j)=>{const t=document.createElement('script');t.src='demo.js';t.onload=r;t.onerror=j;document.head.append(t)});
+ await tx('bills','readwrite',s=>s.clear());await tx('files','readwrite',s=>s.clear());
+ for(const b of demoBills()){const {id}=await assets.upload(await demoPhoto(b),{type:'image/jpeg'});await db.set(b.id,{...b,photos:[id]})}};
+const start=async()=>{setup=!DEMO&&!standalone&&!mem.get('skip');render();
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{for(let i=0;i<20&&!navigator.serviceWorker.controller;i++)await new Promise(r=>setTimeout(r,250));if(!setup)await fetchReader()}).catch(()=>{});
- try{bills=(await db.all()).map(shape);loaded=true;if(bills.length)setup=false;render()}
+ try{if(DEMO)await seed();bills=(await db.all()).map(shape);loaded=true;if(bills.length)setup=false;render()}
  catch{setup=false;render();$('sum').textContent='Your bills could not be opened. Close the app fully and open it again. If you are in Private Browsing, use a normal tab.'}};
 start();
 }</script></body></html>
