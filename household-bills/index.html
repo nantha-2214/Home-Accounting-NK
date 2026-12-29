@@ -16,7 +16,7 @@ svg{display:block;flex:none}
 h1{font-size:26px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}.sub h1{font-size:17px;flex:1;text-align:center;padding-right:44px;letter-spacing:0}
 #back{border:0;background:none;padding:0;width:44px;margin-left:-10px;color:var(--ink)}.sub h1{padding-right:34px}
 #demo{margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pink);color:#17181f;font-size:15px;font-weight:500;padding:0 max(16px,calc(50vw - 324px))}#demo button{border:0;background:none;color:#1f2f86;font-weight:700;font-size:15px;min-height:44px;padding:0}
-.copy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.note{display:flex;align-items:center;gap:12px;justify-content:space-between}.note button{flex:none}.band,.srow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 10px;width:100%;padding:12px 16px;text-align:left;align-items:baseline}.band{grid-template-columns:minmax(0,1fr) auto;background:var(--fill);font-size:14px;font-weight:700;padding-block:8px}.srow{border:0;border-radius:0;background:none;color:var(--text);font-weight:400;justify-content:stretch}.srow+.srow{border-top:1px solid var(--line)}.srow b{font-weight:500;overflow-wrap:anywhere}.srow .num{font-weight:500}.srow .soft,.srow .warn{font-size:14px}.srow>.warn{grid-column:2/-1}.sums{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}.sums dt{color:var(--soft)}.sums dd{margin:0;text-align:right;font-weight:700}.copy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
 main{max-width:680px;margin:auto;padding:4px 16px calc(104px + var(--safe))}main>section{animation:in .18s ease-out}
 @keyframes in{from{opacity:.3;transform:translateY(6px)}}#bill{animation-name:side}@keyframes side{from{opacity:.3;transform:translateX(24px)}}
 h2{font-size:17px;margin:28px 0 10px;line-height:1.25;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700}h2 .num{font-size:15px;font-weight:500;color:var(--soft)}
@@ -68,24 +68,25 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 <main>
 <section id="home"><div class="hero"><p id="sum">Opening your bills</p><div id="bars" role="img" hidden></div><dl id="figs" hidden></dl></div>
 <div id="blank" class="group" hidden><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg><h2>Snap your first bill</h2><p>Tap Snap below. The app reads the bill on this phone, you check it, then save it as a PDF.</p></div>
-<div id="wait"></div><div id="remind"></div><div id="recent"></div>
+<div id="wait"></div><div id="other" class="other"></div><div id="remind"></div><div id="recent"></div><div id="warl"></div>
 <label class="btn" id="pickl" style="width:100%;margin-top:12px" hidden>Choose bill photos<input class="file" id="pick" type="file" accept="image/*" multiple></label>
 <button class="full" id="putl" data-do="setup" hidden>Put this app on the Home Screen</button>
 <button class="full" id="demol" data-do="demo">See a demo with 10 sample bills</button></section>
-<section id="bills" hidden><div class="seg"><button data-lv="table">Table</button><button data-lv="cards">Bills</button></div><div class="two" style="grid-template-columns:minmax(0,1fr) 112px;margin-top:12px"><input id="q" type="search" placeholder="Search item, shop or tag" aria-label="Search bills"><select id="year" aria-label="Year"></select></div><div id="chips" class="chips"></div><div id="list"></div></section>
+<section id="bills" hidden><div class="seg"><button data-lv="table">Table</button><button data-lv="cards">Bills</button></div><div class="two" style="grid-template-columns:minmax(0,1fr) 112px;margin-top:12px"><input id="q" type="search" placeholder="Search item, shop or tag" aria-label="Search bills"><select id="year" aria-label="Year"></select></div><div id="chips" class="chips"></div><p id="hid" class="card copy" hidden></p><div id="list"></div></section>
 <section id="print" hidden><div class="card pad two" style="margin-top:0"><label>Period<select id="p-when"></select></label><label>Category<select id="p-cat"></select></label><label class="wide">Print by<select id="p-sort"><option value="date">Date, oldest first</option><option value="new">Date, newest first</option><option value="category">Category</option><option value="amount">Amount, highest first</option></select></label><button class="main wide" data-do="printlist">Print or save PDF</button><button data-do="excel">Excel file</button><button data-do="allpdf">Bills with photos</button><p class="soft wide">On iPhone, choose Print or Save to Files in the menu that opens.</p></div>
-<h2>Print preview</h2><div class="card sheet" id="sheet" style="margin-top:0"></div>
+<h2>Print preview</h2><p id="unsaved" class="warn" style="margin:-4px 0 10px" hidden></p><div class="card sheet" id="sheet" style="margin-top:0"></div>
 <div id="backbox"><h2>Backup</h2><div class="card pad" style="margin-top:0"><p id="backed" class="soft"></p><div class="two" style="margin-top:14px"><button data-do="backup">Back up all bills</button><label class="btn">Restore<input class="file" data-restore type="file" accept=".json,application/json" aria-label="Restore a backup"></label></div></div></div></section>
-<section id="warr" hidden></section>
+
 <section id="setup" hidden></section>
+<section id="stmt" hidden></section>
 <section id="warr" hidden></section>
 <section id="bill" hidden></section></main>
 <nav class="bar" id="tabs"><div>
 <button data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
 <button data-tab="bills"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg>Bills</button>
 <label id="snapl"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.7"/></svg></span>Snap<input class="file" id="snap" type="file" accept="image/*" capture="environment" aria-label="Snap a bill"></label>
+<button data-tab="stmt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></svg>Statement</button>
 <button data-tab="print"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H3V9h18v8h-4M7 14h10v7H7z"/></svg>Print</button>
-<button data-tab="warr"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>Warranty</button>
 </div></nav><div class="bar" id="acts" hidden><div></div></div>
 <script src="ocr/parse.js"></script>
 <script>{
@@ -108,13 +109,16 @@ const clean=j=>({shop:str(j.shop,120),date:okDate(j.date),bill_no:str(j.bill_no,
 const DEMO=new URLSearchParams(location.search).has('demo'),DB=DEMO?'household-bills-demo':'household-bills',KEY=k=>(DEMO&&k!=='reader'?'hb-demo-':'hb-')+k;
 const mem={get:k=>{try{return JSON.parse(localStorage.getItem(KEY(k)))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(KEY(k),JSON.stringify(v))}catch{}}};
 let bills=[],loaded=false,open=null,draft=null,confirmDel=false,failed=[],setup=false;
-const st={tab:'home',q:'',year:null,cat:'',pw:'',pc:'',ps:'date',lv:mem.get('lv')||'table',ls:'no',ld:1},busy=new Map();
+const st={tab:'home',q:'',year:'',cat:'',pw:'',pc:'',ps:'date',sp:'',lv:mem.get('lv')||'table',ls:'no',ld:1},busy=new Map();
 const get=id=>bills.find(b=>b.id===id),body=b=>{const {id,...r}=b;return r};
 let hush;const say=(t,retry)=>{clearTimeout(hush);$('msg').hidden=!t;$('msg').textContent=t||'';if(!t)return;const b=document.createElement('button');b.textContent=retry?'Try again':'OK';b.dataset.do=retry?'retry':'ok';$('msg').append(b);if(/^(Bill saved|\d+ copies sent)[^,]*\.$/.test(t||'')&&!/ready|no copy/.test(t))hush=setTimeout(()=>say(''),3500)};
 
 /* storage: everything stays in this phone's own database */
-let opening;const idb=()=>opening??=new Promise((r,j)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{q.result.createObjectStore('bills',{keyPath:'id'});q.result.createObjectStore('files',{keyPath:'id'})};q.onsuccess=()=>{q.result.onclose=q.result.onversionchange=()=>{q.result.close();opening=null};r(q.result)};q.onerror=()=>{opening=null;j(q.error)}});
-const tx=async(store,mode,f)=>{const d=await idb();return new Promise((r,j)=>{const t=d.transaction(store,mode),q=f(t.objectStore(store));t.oncomplete=()=>r(q.result);t.onabort=t.onerror=()=>j(t.error||q.error)})};
+const conns={};const idb=n=>conns[n]??=new Promise((r,j)=>{const q=indexedDB.open(n,1);q.onupgradeneeded=()=>{q.result.createObjectStore('bills',{keyPath:'id'});q.result.createObjectStore('files',{keyPath:'id'})};q.onsuccess=()=>{q.result.onclose=q.result.onversionchange=()=>{q.result.close();delete conns[n]};r(q.result)};q.onerror=()=>{delete conns[n];j(q.error)}});
+const soon=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(Error('slow')),ms))]);
+const once=async(store,mode,f,n)=>{const d=await soon(idb(n),4000);return new Promise((r,j)=>{const t=d.transaction(store,mode),q=f(t.objectStore(store));t.oncomplete=()=>r(q.result);t.onabort=t.onerror=()=>j(t.error||q.error||Error('storage'))})};
+/* iPhones can close the database while the app is in the background: open it again and retry once */
+const tx=async(store,mode,f,n=DB)=>{try{return await once(store,mode,f,n)}catch(e){if(e?.name==='QuotaExceededError')throw e;delete conns[n];return once(store,mode,f,n)}};
 const newId=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(x=>pad(x.toString(36))).join('');
 const db={set:(id,d)=>tx('bills','readwrite',s=>s.put({...d,id})),delete:id=>tx('bills','readwrite',s=>s.delete(id)),all:()=>tx('bills','readonly',s=>s.getAll())};
 const assets={upload:async(blob,{type})=>{const id=newId(),data=await blob.arrayBuffer();await tx('files','readwrite',s=>s.put({id,type,data}));return{id}},delete:id=>tx('files','readwrite',s=>s.delete(id))};
@@ -129,7 +133,10 @@ const load=async id=>{const f=await tx('files','readonly',s=>s.get(id));if(!f)th
 /* reading */
 const OCR=['ort.wasm.min.js','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm','det.onnx','rec.onnx','chars.txt'].map(f=>'ocr/'+f);
 let worker,jobs=new Map(),jobN=0,rest;
-const dropWorker=()=>{worker?.terminate();worker=null;for(const j of jobs.values())j.no(Error('reader'));jobs.clear()};
+const dropWorker=why=>{worker?.terminate();worker=null;for(const j of jobs.values())j.no(Error(why==='paused'?why:'reader'));jobs.clear()};
+/* the reader needs a lot of memory, and an iPhone may close the app behind the camera to get it back */
+let hold=null,letGo=null;const pauseReader=()=>{if(hold)return;hold=new Promise(r=>letGo=r);dropWorker('paused');setTimeout(resumeReader,60000)},resumeReader=()=>{letGo?.();hold=letGo=null};
+const scanning=async(blob,note)=>{for(;;){if(hold)await hold;try{return await scan(blob,note)}catch(e){if(e.message!=='paused')throw e}}};
 const scan=(blob,note)=>new Promise((yes,no)=>{clearTimeout(rest);
  if(!worker){worker=new Worker('ocr/worker.js');worker.onerror=dropWorker;worker.onmessage=({data:m})=>{const j=jobs.get(m.id);if(!j)return;if(m.progress!=null){j.note(m.progress);return}jobs.delete(m.id);m.error?j.no(Error(m.error)):j.yes(m.result);if(!jobs.size)rest=setTimeout(dropWorker,45000)}}
  const id=++jobN;jobs.set(id,{yes,no,note});worker.postMessage({id,blob})});
@@ -138,27 +145,32 @@ const fetchReader=async()=>{if(!('caches'in window)||!navigator.serviceWorker?.c
 let chain=Promise.resolve();
 const read=id=>{busy.set(id,'Waiting to read');render();return chain=chain.then(()=>readNow(id)).catch(()=>{}).finally(()=>{busy.delete(id);render()})};
 const readNow=async id=>{const b=get(id);if(!b)return;busy.set(id,mem.get('reader')?'Reading the bill':'Getting the bill reader, first time only');render();
- let data;
- try{const pages=[];for(const [n,p] of b.photos.entries())pages.push(await scan(await load(p),pc=>{if(busy.get(id)!=='Reading the bill'){busy.set(id,'Reading the bill');render()}for(const e of document.querySelectorAll('[data-pc="'+id+'"]'))e.textContent=' '+Math.round((n+pc/100)/b.photos.length*100)+'%'}));
+ let data;mem.set('trying',{id,n:(mem.get('trying')?.id===id?mem.get('trying').n:0)+1});
+ try{const pages=[];for(const [n,p] of b.photos.entries())pages.push(await scanning(await load(p),pc=>{if(busy.get(id)!=='Reading the bill'){busy.set(id,'Reading the bill');render()}for(const e of document.querySelectorAll('[data-pc="'+id+'"]'))e.textContent=' '+Math.round((n+pc/100)/b.photos.length*100)+'%'}));
   mem.set('reader',1);const j=parseBill(pages,{today:local(b.created),past:bills.filter(isOk)});
-  if(pages.reduce((s,p)=>s+p.lines.length,0)<4||(j.total==null&&!j.items.length)){await write(id,{...body(get(id)||b),status:'unread',error:'No prices could be read on this photo. Take it again in good light with the bill flat and filling the screen, or fill it in yourself.'});return}
+  if(pages.reduce((s,p)=>s+p.lines.length,0)<4||(j.total==null&&!j.items.length)){mem.set('trying',null);await write(id,{...body(get(id)||b),status:'unread',error:'No prices could be read on this photo. Take it again in good light with the bill flat and filling the screen, or fill it in yourself.'});return}
   data=clean(j);if(data.date&&oddDate({date:data.date,created:b.created}))data.date=turned(data.date,b.created)||data.date}
- catch(e){const cur=get(id);if(cur)await write(id,{...body(cur),error:navigator.onLine||mem.get('reader')?'The bill could not be read. The photo is saved, so you can try again or fill it in yourself.':'The bill reader is not on this phone yet. Connect to the internet once, then tap Read again.'}).catch(()=>{});return}
- const cur=get(id);if(!cur)return;
+ catch(e){mem.set('trying',null);const cur=get(id);if(cur)await write(id,{...body(cur),error:navigator.onLine||mem.get('reader')?'The bill could not be read. The photo is saved, so you can try again or fill it in yourself.':'The bill reader is not on this phone yet. Connect to the internet once, then tap Read again.'}).catch(()=>{});return}
+ mem.set('trying',null);const cur=get(id);if(!cur)return;
  await write(id,{...body(cur),...data,status:'new',error:''})};
 const write=async(id,d)=>{const i=bills.findIndex(b=>b.id===id);if(i<0)return;await db.set(id,d);const k=bills.findIndex(b=>b.id===id);if(k>=0)bills[k]={...d,id};render()};
 const finish=async(id,d)=>{const old=d.pdf;await write(id,{...d,pdf:''});
  try{const up=await assets.upload(await ahead({...d,id}).p,{type:'application/pdf'});await write(id,{...d,pdf:up.id});}
  catch{say('The bill is saved, but its PDF could not be filed. Open the bill and tap Save or print PDF to make it again.')}
  if(old)assets.delete(old).catch(()=>{})};
-const store=async file=>{let small;try{small=await shrink(file)}catch{say('That photo could not be opened. Take it with Snap a bill, or choose a JPEG or PNG.');return null}
+const store=async file=>{let small;try{small=await shrink(file)}catch{return null}
  const up=await assets.upload(small,{type:'image/jpeg'});return up.id};
-const take=async files=>{say('');for(const f of files){try{const p=await store(f);if(!p)continue;
-  const ref={id:newId()},d={created:new Date().toISOString(),status:'unread',error:'',photos:[p],pdf:'',...clean({})};
-  await db.set(ref.id,d);navigator.storage?.persist?.().catch(()=>{});if(!get(ref.id))bills.push({...d,id:ref.id});say('');if(files.length===1)show(ref.id);read(ref.id)}
- catch(e){failed.push(f);say(e?.name==='QuotaExceededError'?'This phone is out of space, so the photo was not saved. Free some space, then try again.':'The photo was not saved.',true)}}
- render()};
-const addPage=async(id,files)=>{for(const f of files){try{const p=await store(f);if(!p)continue;const b=get(id);await write(id,{...body(b),photos:[...b.photos,p]})}catch{say('The extra photo was not saved. Try again.');return}}read(id)};
+const take=async files=>{const lost=[],ids=[];let bad=0,full=false;
+ for(const [n,f] of files.entries()){if(files.length>1)say(`Saving photo ${n+1} of ${files.length}. Keep the app open.`);
+  try{const p=await store(f);if(!p){bad++;continue}
+   const ref={id:newId()},d={created:new Date().toISOString(),status:'unread',error:'',photos:[p],pdf:'',...clean({})};
+   await db.set(ref.id,d);navigator.storage?.persist?.().catch(()=>{});if(!get(ref.id))bills.push({...d,id:ref.id});ids.push(ref.id)}
+  catch(e){lost.push(f);full||=e?.name==='QuotaExceededError'}}
+ failed=lost;if(files.length===1&&ids.length&&!draft)show(ids[0]);else if(ids.length&&!open)go('home');
+ for(const id of ids)read(id);
+ const out=[bad&&(files.length===1?'That photo could not be opened. Take it with Snap, or choose a JPEG or PNG.':`${bad} of ${files.length} photos could not be opened. Choose a JPEG or PNG.`),lost.length&&`${lost.length===1&&files.length===1?'The photo was':lost.length+' of '+files.length+' photos were'} not saved.${full?' This phone is out of space. Free some space first.':''}`].filter(Boolean).join(' ');
+ if(out)say(out,lost.length>0);else if(files.length>1)say(`${ids.length} photos saved as ${ids.length} bills. Check each one under View and save.`);else say('');render()};
+const addPage=async(id,files)=>{for(const f of files){try{const p=await store(f);if(!p){say('That photo could not be opened.');return}const b=get(id);await write(id,{...body(b),photos:[...b.photos,p]})}catch{say('The extra photo was not saved. Try again.');return}}read(id)};
 
 /* pdf */
 const wrapText=(x,t,w)=>{const out=[];let l='';for(const p of String(t).split(/(\s+)/)){if(x.measureText(l+p).width<=w){l+=p;continue}if(l.trim())out.push(l.trim());l='';for(const ch of p.trim()){if(x.measureText(l+ch).width>w){out.push(l);l=''}l+=ch}}if(l.trim())out.push(l.trim());return out.length?out:['']};
@@ -226,6 +238,23 @@ const lines=()=>{const q=st.q.trim().toLowerCase(),r=shown().filter(isOk).sort((
 const table=()=>{const r=lines();if(!r.length)return'';const oc=oneCur(r),h=(k,t)=>`<th aria-sort="${st.ls===k?st.ld>0?'ascending':'descending':'none'}"><button data-ls="${k}">${t}${st.ls===k&&k!=='no'?st.ld>0?' &uarr;':' &darr;':''}</button></th>`;
  return `<div class="card sheet"><table><thead><tr>${h('no','No')}<th>Date</th>${h('item','Item details')}${h('qty','Qty')}${h('amount','Amount'+(oc?`<br>(${esc(oc)})`:''))}</tr></thead><tbody>${r.map(x=>`<tr data-open="${esc(x.b.id)}"><td>${x.no}</td><td>${x.b.date?`${+x.b.date.slice(8)} ${M[x.b.date.slice(5,7)-1]}<br>${x.b.date.slice(0,4)}`:'No date'}</td><td><button class="item" data-open="${esc(x.b.id)}">${esc(x.name)}</button><br><span style="color:var(--soft)">${esc(x.b.shop)}</span></td><td class="num">${x.qn==null?'':esc(x.qn)+(x.unit?' '+esc(x.unit):'')}</td><td class="num">${esc(oc?plain(x.amount):amt(x.amount,x.b.currency))}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total</td><td colspan="3" style="text-align:right">${esc(rowSum(r))}</td></tr></tfoot></table></div><p class="soft" style="margin-top:8px">Tap an item to open its bill. Tap a heading to sort.</p>`};
 
+/* statement: every bill on this phone, saved or not, newest first */
+const stRows=()=>bills.filter(b=>!st.sp||(b.date||'').startsWith(st.sp)).sort(byDate);
+const stGroups=l=>{const g=new Map();for(const b of l){const k=(b.date||'').slice(0,7);g.set(k,[...(g.get(k)||[]),b])}return [...g].map(([k,bs])=>[k?M[k.slice(5)-1]+' '+k.slice(0,4):'No date yet',bs])};
+const stName=b=>b.shop||(b.status==='unread'?'New bill':'Shop not recorded'),stNote=b=>isOk(b)?'':busy.get(b.id)||(b.status==='unread'?'Not read yet':'Not saved yet');
+const statement=()=>{const l=stRows(),ok=l.filter(isOk),un=l.filter(b=>!isOk(b)),ms=[...new Set(bills.filter(b=>b.date).map(b=>b.date.slice(0,7)))].sort().reverse(),ys=[...new Set(ms.map(m=>m.slice(0,4)))],opt=(v,t)=>`<option value="${v}"${st.sp===v?' selected':''}>${t}</option>`;
+ return `<div class="card pad" style="margin-top:0"><label class="soft" style="display:grid;gap:5px">Period<select id="s-when">${opt('','All bills')}${ys.map(y=>opt(y,'All of '+y)+ms.filter(m=>m.startsWith(y)).map(m=>opt(m,M[m.slice(5)-1]+' '+y)).join('')).join('')}</select></label><dl class="sums"><dt>${ok.length} saved ${ok.length===1?'bill':'bills'}</dt><dd class="num">${esc(sums(ok))}</dd>${un.length?`<dt class="warn">${un.length} not saved yet</dt><dd class="num warn">${esc(sums(un))}</dd>`:''}</dl><button class="full" data-do="stpdf"${l.length?'':' disabled'}>Print or save PDF</button></div>`+
+ (l.length?`<div class="group" style="margin-top:12px">${stGroups(l).map(([t,bs])=>`<div class="band"><span>${t}</span><span class="num">${esc(sums(bs.filter(isOk)))}</span></div>`+bs.map(b=>`<button class="srow" data-open="${esc(b.id)}"><span class="soft num">${b.date?+b.date.slice(8)+' '+M[b.date.slice(5,7)-1]:''}</span><b>${esc(stName(b))}</b><span class="num">${b.total==null?'':esc(amt(b.total,b.currency))}</span>${stNote(b)?`<span class="warn">${esc(stNote(b))}</span>`:''}</button>`).join('')).join('')}</div>`:'<p style="margin-top:20px">No bills yet. Tap Snap to add one.</p>')};
+const stPdf=()=>make(async add=>{const W=1240,H=1754,F='"Hanken Grotesk",system-ui,sans-serif',l=stRows(),ok=l.filter(isOk),un=l.filter(b=>!isOk(b)),pages=[];let c,x,y,t;
+ const text=(s,X,f,col='#23232b',al='left')=>{x.font=f+' '+F;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,y)};
+ const head=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);t=['Statement of bills'];pages.push([c,t]);y=100;text(DEMO?'Statement of bills, demo':'Statement of bills',70,'700 44px','#1f2f86');y=142;text((st.sp?st.sp.length===4?st.sp:M[st.sp.slice(5)-1]+' '+st.sp.slice(0,4):'All bills')+'   Printed '+day(today()),70,'400 26px','#5d5a68');text('Page '+pages.length,1170,'400 26px','#5d5a68','right');
+  y=206;for(const [s,X,al] of [['Date',70],['Shop',290],['Paid by',760],['Amount',1170,'right']])text(s,X,'700 24px','#1f2f86',al);x.fillRect(70,222,1100,3);y=264};
+ head();for(const b of l.slice().reverse()){x.font='500 25px '+F;const n=wrapText(x,stName(b),450),h=Math.max(n.length*32,32)+(isOk(b)?0:30)+18;if(y+h>H-110)head();
+  const y0=y;text(b.date?day(b.date):'No date',70,'400 25px');text(wrapText(x,b.payment||'',230)[0],760,'400 24px','#5d5a68');text(b.total==null?'':amt(b.total,b.currency),1170,'500 25px','#23232b','right');for(const s of n){text(s,290,'500 25px');y+=32}
+  if(!isOk(b)){text('Not saved yet, not in the total',290,'400 22px','#b3201c');y+=30}y=y0+h;x.fillStyle='#ddd';x.fillRect(70,y-32,1100,1.5);y+=8;t.push([b.date,stName(b),b.payment,b.total==null?'':amt(b.total,b.currency),isOk(b)?'':'not saved'].filter(Boolean).join(' '))}
+ if(y>H-140)head();y+=22;text(`Total of ${ok.length} saved ${ok.length===1?'bill':'bills'}`,290,'700 30px','#1f2f86');text(sums(ok),1170,'700 30px','#1f2f86','right');if(un.length){y+=42;text(`${un.length} not saved yet`,290,'400 25px','#b3201c');text(sums(un),1170,'400 25px','#b3201c','right')}
+ t.push('Total '+sums(ok));for(const [k,s] of pages)await add(await toBlob(k,.92),W,H,s)});
+
 /* printable list */
 const isOk=b=>b.status==='ok';
 const rows=()=>{let r=bills.filter(b=>isOk(b)&&(!st.pw||(b.date||'').startsWith(st.pw))).flatMap(b=>[...b.items.map((i,n)=>({b,n,name:i.name,qty:i.qty==null?'':'Qty '+i.qty+(i.unit?' '+i.unit:''),amount:i.amount,cat:i.category})),...b.adjustments.map((a,n)=>({b,n:n+1000,name:a.label,qty:'',amount:a.amount,cat:'Tax, discount'}))]).filter(x=>!st.pc||x.cat===st.pc);
@@ -245,7 +274,8 @@ const listPdf=r=>make(async add=>{const W=1240,H=1754,F='"Hanken Grotesk",system
  for(const [k,s] of pages)await add(await toBlob(k,.92),W,H,s)});
 
 /* screens */
-const inYear=()=>bills.filter(b=>isOk(b)&&(!st.year||!b.date||b.date.startsWith(st.year)));
+const homeYear=()=>{const ys=[...new Set(bills.filter(b=>isOk(b)&&b.date).map(b=>b.date.slice(0,4)))].sort(),t=today().slice(0,4);return ys.filter(y=>y<=t).pop()||ys[0]||''};
+const inYear=()=>{const h=homeYear();return bills.filter(b=>isOk(b)&&(!h||!b.date||b.date.startsWith(h)))};
 const shown=()=>{const q=st.q.trim().toLowerCase();return bills.filter(b=>(!isOk(b)||!st.year||!b.date||b.date.startsWith(st.year))&&(!st.cat||b.items.some(i=>i.category===st.cat))&&(!q||[b.shop,b.bill_no,b.payment,b.notes,day(b.date),...b.tags,...b.items.map(i=>i.name)].join(' ').toLowerCase().includes(q)))};
 const local=c=>{const d=new Date(c);return isNaN(d)?today():`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`},gap=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
 /* 25/12/26 read as 2025-12-26: the same digits as day/month/year */
@@ -261,7 +291,7 @@ const ico=(k,todo)=>`<span class="ico${todo?' todo':''}"><svg width="22" height=
 const lead=b=>CATS.map(k=>[k,b.items.filter(i=>i.category===k).reduce((s,i)=>s+(i.amount||0),0)]).sort((x,y)=>y[1]-x[1])[0][0];
 const slip=b=>{const w=busy.get(b.id),is=issues(b);return `<button class="slip" data-open="${esc(b.id)}">${ico(b.items.length?lead(b):'Other',!isOk(b))}<b>${esc(b.shop||(b.status==='unread'?'New bill':'Shop not readable'))}</b><span class="num">${b.total==null?'':esc(amt(b.total,b.currency))}</span>`+(w?`<span class="soft busy">${esc(w)}<i data-pc="${esc(b.id)}" style="font-style:normal"></i></span>`:(b.status==='unread'?'':`<span class="soft">${esc([day(b.date),...tagsOf(b)].join(', '))}</span>`)+(b.status==='new'?'<span class="warn">Check and save this bill</span>':is.length?`<span class="warn">${esc(is[0])}</span>`:''))+'</button>'};
 const byDate=(a,b)=>(b.date||'9').localeCompare(a.date||'9')||b.created.localeCompare(a.created);
-const TITLES={home:'Household bills',bills:'Bills',print:'Print',warr:'Warranties'};
+const TITLES={home:'Household bills',bills:'Bills',stmt:'Statement',print:'Print',warr:'Warranties'};
 const put=(id,h)=>{if($(id)._h!==h){$(id)._h=h;$(id).innerHTML=h}};
 const render=()=>{
  $('setup').hidden=!setup;if(setup){for(const k of [...Object.keys(TITLES),'bill','tabs','acts','back'])$(k).hidden=true;$('top').className='';$('title').textContent='Household bills';drawSetup();return}
@@ -271,19 +301,24 @@ const render=()=>{
  const can=loaded;$('snapl').style.visibility=can?'':'hidden';$('pickl').hidden=!can;
  if(!loaded)return;
  const ys=[...new Set(bills.filter(b=>isOk(b)&&b.date).map(b=>b.date.slice(0,4)))].sort().reverse();
- if(st.year===null||(st.year&&!ys.includes(st.year)))st.year=ys[0]||null;
- put('year',ys.map(y=>`<option>${esc(y)}</option>`).join('')+'<option value="">All years</option>');$('year').value=st.year||'';
- const y=inYear();put('sum',bills.some(isOk)?`${st.year?'Spent in '+esc(st.year):'Spent in total'}<b class="num">${esc(sums(y))}</b>`:'Nothing spent yet<b class="num">RM 0.00</b>');
- const mo=y.filter(b=>(b.date||'').startsWith(today().slice(0,7)));put('figs',`<div><dt>${st.year===today().slice(0,4)?'This month':'Average bill'}</dt><dd class="num">${esc(st.year===today().slice(0,4)?sums(mo):y.length?sums(y.map(b=>({...b,total:(b.total||0)/y.length}))):amt(0))}</dd></div><div><dt>Bills saved</dt><dd class="num">${y.length}</dd></div>`);$('figs').hidden=!y.length;
+ if(st.year&&!ys.includes(st.year))st.year='';const hy=homeYear();
+ put('year','<option value="">All years</option>'+ys.map(y=>`<option>${esc(y)}</option>`).join('')+'');$('year').value=st.year||'';
+ const y=inYear();put('sum',bills.some(isOk)?`${hy?'Spent in '+esc(hy):'Spent in total'}<b class="num">${esc(sums(y))}</b>`:'Nothing spent yet<b class="num">RM 0.00</b>');
+ const mo=y.filter(b=>(b.date||'').startsWith(today().slice(0,7)));put('figs',`<div><dt>${hy===today().slice(0,4)?'This month':'Average bill'}</dt><dd class="num">${esc(hy===today().slice(0,4)?sums(mo):y.length?sums(y.map(b=>({...b,total:(b.total||0)/y.length}))):amt(0))}</dd></div><div><dt>${hy?'Bills in '+esc(hy):'Bills saved'}</dt><dd class="num">${y.length}</dd></div>`);$('figs').hidden=!y.length;
  $('blank').hidden=bills.length>0;$('putl').hidden=standalone||DEMO;$('demol').hidden=$('backbox').hidden=DEMO;$('demo').hidden=!DEMO;
  const bk=mem.get('backup'),fresh=bills.filter(b=>isOk(b)&&(!bk||(b.updated||b.created)>bk)).length;
  const nc=noCopy().length;put('remind',nc?`<div class="card pad"><p>${nc===1?'1 saved bill has':nc+' saved bills have'} no copy yet. ${canCopy?'Tap the button, then choose <b>Save to Files</b> and your <b>HOUSE BILLS</b> folder.':'The PDFs go to your downloads.'}</p><button class="full" data-do="copyall">${nc===1?'Save the copy':nc>20?'Save the first 20 copies':`Save ${nc} copies`}</button></div>`:!DEMO&&fresh>=5?`<div class="card pad"><p>${fresh} bills are only on this phone. Keep a copy in Files or iCloud Drive.</p><button class="full" data-do="backup">Back up now</button></div>`:'');
  put('backed',`Your bills are kept only on this phone. A backup is one file with every bill and photo. ${bk?'Last backup: '+day(local(bk))+'.':'You have not made one yet.'}`);
  const cur=Object.entries(y.reduce((t,b)=>(t[b.currency]=(t[b.currency]||0)+1,t),{})).sort((a,b)=>b[1]-a[1])[0]?.[0],by=M.map((_,m)=>y.filter(b=>b.currency===cur&&b.date&&+b.date.slice(5,7)===m+1).reduce((s,b)=>s+(b.total||0),0)),top=Math.max(...by,1);
- $('bars').hidden=!st.year;put('bars',by.map((v,m)=>`<div class="${v?'':'none '}${st.year+'-'+pad(m+1)===today().slice(0,7)?'now':''}"><i style="height:calc((var(--h) - 26px)*${(Math.max(0,v)/top).toFixed(3)})"></i>${M[m][0]}</div>`).join(''));
+ $('bars').hidden=!hy;put('bars',by.map((v,m)=>`<div class="${v?'':'none '}${hy+'-'+pad(m+1)===today().slice(0,7)?'now':''}"><i style="height:calc((var(--h) - 26px)*${(Math.max(0,v)/top).toFixed(3)})"></i>${M[m][0]}</div>`).join(''));
  $('bars').setAttribute('aria-label','Spending by month: '+by.map((v,m)=>v?M[m]+' '+amt(v,cur):'').filter(Boolean).join(', '));
  const wait=bills.filter(b=>!isOk(b)).sort((a,b)=>b.created.localeCompare(a.created)),rec=bills.filter(isOk).sort(byDate).slice(0,4);
- put('wait',wait.length?'<h2>View and save</h2><div class="group">'+wait.map(slip).join('')+'</div>':'');put('recent',rec.length?'<h2>Latest bills</h2><div class="group">'+rec.map(slip).join('')+'</div>':'');
+ put('wait',wait.length?`<h2><span>View and save</span><span class="num">${wait.length}</span></h2><div class="group">`+wait.map(slip).join('')+'</div>':'');put('recent',rec.length?'<h2>Latest bills</h2><div class="group">'+rec.map(slip).join('')+'</div>':'');
+ const away={};bills.filter(isOk).forEach(b=>{const v=(b.date||'').slice(0,4);if(hy&&v&&v!==hy)away[v]=(away[v]||0)+1});const an=Object.values(away).reduce((a,b)=>a+b,0);
+ put('other',(an?`<div class="card pad note"><p>${an===1?'1 saved bill is':an+' saved bills are'} dated ${Object.keys(away).sort().join(' and ')}, so not in the ${esc(hy)} total.</p><button data-do="all">See all bills</button></div>`:'')+(ios&&!standalone&&!DEMO&&bills.length?'<div class="card pad"><p>You are in the browser. Bills here do not show in the app on your Home Screen. To move them, back up on the Print tab here, then restore that file in the app.</p></div>':''));
+ const all=bills.length,vis=shown().length;put('hid',vis<all?`<span>Showing ${vis} of ${all} bills</span><button data-do="all">Show all</button>`:'');$('hid').hidden=vis>=all;
+ const un=bills.filter(b=>!isOk(b)).length;put('unsaved',un?`${un===1?'1 bill is':un+' bills are'} not in this list yet. Save ${un===1?'it':'them'} from Home first.`:'');$('unsaved').hidden=!un;
+ put('stmt',st.tab==='stmt'?statement():'');
  put('chips',['',...CATS].map(k=>`<button data-cat="${k}" aria-pressed="${st.cat===k}">${k||'All'}</button>`).join(''));
  const g={};shown().sort(byDate).forEach(b=>(g[!isOk(b)?'wait':(b.date||'').slice(0,7)||'none']??=[]).push(b));
  const ord=k=>k==='wait'?'z':k==='none'?'y':k;
@@ -296,6 +331,7 @@ const render=()=>{
  for(const b of document.querySelectorAll('#print button:not([data-do=backup])'))b.disabled=!r.length;
  const t=today(),w=bills.filter(isOk).flatMap(b=>b.items.filter(i=>i.warranty_until).map(i=>({...i,b}))).sort((a,b)=>(a.warranty_until<t)-(b.warranty_until<t)||a.warranty_until.localeCompare(b.warranty_until));
  const wrow=i=>`<button class="slip" data-open="${esc(i.b.id)}">${ico('warr')}<b style="grid-column:2/-1">${esc(i.name)}</b><span class="soft">${i.warranty_until<t?'Ended ':'Until '}${day(i.warranty_until)}, ${esc(i.b.shop)}</span></button>`,live=w.filter(i=>i.warranty_until>=t),gone=w.filter(i=>i.warranty_until<t);
+ put('warl',w.length?`<button class="full" data-tab="warr" style="margin-top:16px">Warranties, ${live.length} still covered</button>`:'<button class="full" data-tab="warr" style="margin-top:16px">Warranties</button>');
  put('warr',w.length?(live.length?'<h2 style="margin-top:8px">Still covered</h2><div class="group">'+live.map(wrow).join('')+'</div>':'')+(gone.length?'<h2>Ended</h2><div class="group">'+gone.map(wrow).join('')+'</div>':''):'<div class="card pad" style="margin-top:0"><b>No warranties recorded</b><p class="soft" style="margin-top:4px">If a bill prints a warranty period, it shows here. To add one yourself, open the bill, tap Edit and fill in Warranty until.</p></div>');
  if(open&&!draft)drawBill()};
 let last='',tab='view',urls=[],back=0;
@@ -308,8 +344,8 @@ let shots=[];const fillPhotos=async()=>{shots.forEach(u=>URL.revokeObjectURL(u))
 const drawBill=()=>{const b=get(open);if(!b){open=null;render();return}const w=busy.get(b.id),is=issues(b),un=b.status==='unread';
  $('title').textContent=w?'New bill':un?'Bill not read':b.status==='new'?'View bill':'Bill';
  bar(w?'<button disabled>Please wait</button>':un?'<button class="main" data-do="reread">Read again</button><button data-do="edit">Fill in myself</button>':b.status==='new'?'<button class="main" data-do="keep">Save bill</button><button data-do="edit">Edit</button>':'<button class="main" data-do="pdf">Save or print PDF</button><button data-do="edit">Edit</button>');
- const del=w?'':`<div class="wrap" style="margin-top:16px"><label class="btn">Add another page<input class="file" id="more" type="file" accept="image/*" capture="environment"></label>${confirmDel?'<button class="warn" data-do="reallydel">Delete bill and photo</button><button data-do="keepit">Keep it</button>':'<button data-do="del">Delete</button>'}</div>`;
- const photos=`<div class="card">${b.photos.map((p,n)=>`<img data-photo="${esc(p)}" alt="Bill photo ${n+1}">`).join('')}</div>`,key=JSON.stringify([b.id,b.updated,b.shop,b.date,b.total,b.items,b.adjustments,b.tags,b.photos]);
+ const del=w?'':`<div class="wrap" style="margin-top:16px">${DEMO?'':`<label class="btn">Snap another bill<input class="file" id="next" type="file" accept="image/*" capture="environment"></label>`}<label class="btn"${DEMO?' hidden':''}>Add page to this bill<input class="file" id="more" type="file" accept="image/*" capture="environment"></label>${confirmDel?'<button class="warn" data-do="reallydel">Delete bill and photo</button><button data-do="keepit">Keep it</button>':'<button data-do="del">Delete</button>'}</div>`;
+ const photos=`<div class="card">${b.photos.map((p,n)=>`<img data-photo="${esc(p)}" alt="Bill photo ${n+1}">${n&&!w?`<button class="full" data-own="${n}" style="margin:0 0 8px">Photo ${n+1} is a different bill</button>`:''}`).join('')}</div>`,key=JSON.stringify([b.id,b.updated,b.shop,b.date,b.total,b.items,b.adjustments,b.tags,b.photos]);
  const h=w?`<div class="card pad" style="margin-top:0"><b class="busy">${esc(w)}<i data-pc="${esc(b.id)}" style="font-style:normal"></i></b><p class="soft">The photo is already saved on this phone.${/first time/.test(w)?' The reader is about 46 MB and downloads once.':' This usually takes under a minute.'}</p></div>${photos}`:
  (is.length?`<div class="card pad alert" style="margin:0 0 12px">${is.map(i=>`<p class="warn">${esc(i)}</p>`).join('')}${!un&&oddDate(b)?`<div class="wrap" style="margin-top:10px">${turned(b.date,b.created)?`<button class="main" data-do="fixdate">Change to ${day(turned(b.date,b.created))}</button>`:''}<button data-do="dateok">Date is correct</button></div>`:''}</div>`:'')+(un?photos+del:
  `<div class="seg"><button data-view="view" aria-pressed="${tab==='view'}">Details</button><button data-view="pdf" aria-pressed="${tab==='pdf'}">PDF</button></div>`+
@@ -317,12 +353,15 @@ const drawBill=()=>{const b=get(open);if(!b){open=null;render();return}const w=b
  `<div class="card head"><div class="shop">${esc(b.shop||'Shop not recorded')}</div><b class="sum num">${b.total==null?'No total':esc(amt(b.total,b.currency))}</b><dl class="facts">${[['Date',day(b.date)],['Paid by',b.payment],['Bill no.',b.bill_no]].filter(f=>f[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div><div class="card">${b.items.map(i=>`<div class="row"><span>${esc(i.name)}</span><span class="num">${esc(amt(i.amount,b.currency))}</span><span class="soft">${i.qty==null?'Quantity not shown':'Qty '+esc(i.qty)+(i.unit?' '+esc(i.unit):'')}, ${esc(i.category.toLowerCase())}${i.warranty_until?', warranty until '+day(i.warranty_until):''}</span></div>`).join('')}${b.adjustments.map(a=>`<div class="row"><span>${esc(a.label)}</span><span class="num">${esc(amt(a.amount,b.currency))}</span></div>`).join('')}<div class="row tot"><span>Total</span><span class="num">${b.total==null?'Not readable':esc(amt(b.total,b.currency))}</span></div></div>${b.notes?`<div class="card pad soft">${esc(b.notes)}</div>`:''}<div class="wrap" style="margin-top:12px">${tagsOf(b).map(t=>`<button class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>${b.status==='ok'&&!DEMO?`<div class="card pad copy"><span>${hasCopy(b)?'Copy sent '+day(local(b.copied)):b.copied?'Changed since the last copy':'No copy yet'}</span><button data-do="copyone">${hasCopy(b)?'Send again':'Save a copy'}</button></div>`:''}${photos}${del}`));if(b.status==='new'&&!w&&canCopy)ahead(b);
  if(h!==last){last=h;$('bill').innerHTML=h;fillPhotos();if(tab==='pdf'&&!w&&!un)preview(b,key)}};
 const show=id=>{if(id&&!open)back=scrollY;const was=open;open=id;draft=null;confirmDel=false;last='';if(id!==was)tab='view';render();scrollTo(0,id?0:back)};
-const go=t=>{open=null;draft=null;st.tab=t;back=0;render();scrollTo(0,0)};
+const go=t=>{if(t==='stmt')st.sp='';open=null;draft=null;st.tab=t;back=0;render();scrollTo(0,0)};
 const fld=(k,l,v,o='')=>`<label ${/^(wide|half)/.test(o)?`class="${o.slice(0,4)}"`:''}>${l}<input id="f-${k.replace(/\./g,'-')}" data-k="${k}" value="${esc(v??'')}" ${o.replace(/^(wide|half)/,'')}></label>`;
 const drawForm=()=>{const d=draft,n='inputmode="decimal"';last='';$('title').textContent='Edit bill';bar('<button class="main" type="submit" form="form">Save bill</button><button data-do="cancel">Cancel</button>');
  $('bill').innerHTML=`${d.photos.length?`<details class="card"><summary>Show the bill photo</summary>${d.photos.map((p,n)=>`<img data-photo="${esc(p)}" alt="Bill photo ${n+1}">`).join('')}</details>`:''}<form id="form" class="card" style="padding:16px">${fld('shop','Shop',d.shop)}${fld('date','Date',d.date,'half type="date"')}${fld('bill_no','Bill number',d.bill_no,'half')}${fld('total','Total',d.total,'half '+n)}${fld('currency','Currency',d.currency,'half')}${fld('payment','Payment method',d.payment)}${fld('tags','Tags, separated by commas',Array.isArray(d.tags)?d.tags.join(', '):d.tags)}${fld('notes','Notes',d.notes)}`+
  d.items.map((i,x)=>`<fieldset>${fld(`items.${x}.name`,'Item',i.name,'wide')}${fld(`items.${x}.qty`,'Quantity',i.qty,n)}${fld(`items.${x}.unit`,'Unit',i.unit)}${fld(`items.${x}.amount`,'Amount',i.amount,n)}<label>Category<select id="f-items-${x}-category" data-k="items.${x}.category">${CATS.map(k=>`<option ${k===i.category?'selected':''}>${k}</option>`).join('')}</select></label>${fld(`items.${x}.warranty_until`,'Warranty until',i.warranty_until,'type="date"')}<button type="button" data-rm="items.${x}" style="align-self:end">Remove</button></fieldset>`).join('')+'<button type="button" data-do="additem">Add an item</button>'+
  d.adjustments.map((a,x)=>`<fieldset>${fld(`adjustments.${x}.label`,'Tax, discount or rounding',a.label,'wide')}${fld(`adjustments.${x}.amount`,'Amount',a.amount)}<button type="button" data-rm="adjustments.${x}" style="align-self:end">Remove</button></fieldset>`).join('')+'<button type="button" data-do="addadj">Add tax or discount</button></form>';fillPhotos()};
+/* two bills photographed into one: give a photo its own bill and read both again */
+const own=async n=>{const b=get(open),p=b.photos[n];if(!p)return;const id=newId(),d={created:new Date().toISOString(),status:'unread',error:'',photos:[p],pdf:'',...clean({})};
+ await db.set(id,d);bills.push({...d,id});await write(b.id,{...body(b),photos:b.photos.filter((_,i)=>i!==n)});read(b.id);read(id);say('Photo '+(n+1)+' is now its own bill. Check and save both.')};
 const saveBill=async(id,next)=>{const d={...next,status:'ok',error:'',updated:new Date().toISOString()},m=canCopy&&ahead({...d,id});busy.set(id,'Saving the bill');render();say('');
  /* the bill is written first; the menu opens in the same tap if the PDF is ready */
  const saving=finish(id,d),early=m&&m.file?[{b:{...d,id},blob:m.file}]:null,menu=early&&send(early);
@@ -339,7 +378,7 @@ const restore=async file=>{let j;try{j=JSON.parse(await file.text())}catch{}if(j
  for(const v of j.bills){const id=String(v?.id||newId());if(get(id)){had++;continue}
   try{const photos=[];for(const p of Array.isArray(v.photos)?v.photos:[]){if(!/^data:image\/(jpeg|png|webp);base64,/.test(p))continue;photos.push((await assets.upload(await(await fetch(p)).blob(),{type:p.slice(5,p.indexOf(';'))})).id)}
    const d=shape({...v,photos,pdf:'',id});await db.set(id,body(d));bills.push(d);added++}catch{bad++}}
- st.year=null;render();say([`${added} ${added===1?'bill':'bills'} brought in.`,had&&`${had} already here.`,bad&&`${bad} could not be brought in. Free some space, then restore again.`].filter(Boolean).join(' '))};
+ st.year='';render();say([`${added} ${added===1?'bill':'bills'} brought in.`,had&&`${had} already here.`,bad&&`${bad} could not be brought in. Free some space, then restore again.`].filter(Boolean).join(' '))};
 
 /* Home Screen */
 const HERE=location.href.split(/[?#]/)[0],UA=navigator.userAgent,ios=/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),standalone=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;let prompter=null;
@@ -361,31 +400,46 @@ const acts={back:()=>show(null),edit:()=>{draft=structuredClone(get(open));drawF
  copyone:async()=>{const b=get(open),list=[made?.file&&ahead(b).file?{b,blob:made.file}:await copyOf(b)];await sent(list,await send(list))},
  copylast:()=>acts.copynow(),copynow:async()=>{const l=waiting;say('');if(l)await sent(l,await send(l))},
  copyall:async()=>{const l=[];for(const b of noCopy().slice(0,20))l.push(await copyOf(b));if(l.length)await sent(l,await send(l))},
+ all:()=>{st.q=st.cat=st.year='';$('q').value='';go('bills')},
  demo:()=>location.assign('./?demo'),leave:()=>location.replace('./'),
  setup:()=>{setup=true;render();scrollTo(0,0)},skip:()=>{setup=false;mem.set('skip',1);fetchReader().catch(()=>{});render();scrollTo(0,0)},sharepage:()=>navigator.share({title:'Household bills',url:HERE}).catch(()=>{}),copy:async()=>{await navigator.clipboard.writeText(HERE);say('Address copied. Paste it into Safari.')},install:async()=>{prompter?.prompt();await prompter?.userChoice;prompter=null;render()},
  additem:()=>{draft.items.push({name:'',category:'Sundry',qty:1,unit:'',amount:'',warranty_until:null});drawForm()},addadj:()=>{draft.adjustments.push({label:'',amount:''});drawForm()},
  retry:()=>{const f=failed;failed=[];take(f)},
  reallydel:async()=>{const b=get(open);await db.delete(b.id);bills=bills.filter(x=>x.id!==b.id);show(null);for(const a of [...b.photos,b.pdf].filter(Boolean))assets.delete(a).catch(()=>{})},
  pdf:async()=>{const b=get(open);let f;try{f=b.pdf?await load(b.pdf):null}catch{}if(!f){f=await pdf([b]);assets.upload(f,{type:'application/pdf'}).then(u=>write(b.id,{...body(get(b.id)),pdf:u.id})).catch(()=>{})}await save(fname(b),f)},
+ stpdf:async()=>{await save('Statement of bills '+(st.sp||'all')+'.pdf',await stPdf())},
  printlist:async()=>{await save(['Household bills',when()==='All bills'?'':when(),st.pc].filter(Boolean).join(' ')+'.pdf',await listPdf(rows()))},
  allpdf:async()=>{const l=[...new Set(rows().map(r=>r.b))];await save('Household bills with photos.pdf',await pdf(l))},excel};
 document.addEventListener('click',async e=>{const t=e.target.closest('button,tr[data-open]');if(!t)return;const s=t.dataset;
- if(s.open)show(s.open);else if(s.lv){st.lv=s.lv;mem.set('lv',s.lv);render()}else if(s.ls){if(st.ls===s.ls)st.ld*=-1;else{st.ls=s.ls;st.ld=s.ls==='no'||s.ls==='item'?1:-1}render()}else if(s.tab)go(s.tab);else if(s.view){tab=s.view;drawBill()}else if(s.cat!=null){st.cat=s.cat;render()}else if(s.tag){if(CATS.includes(s.tag)){st.cat=s.tag;st.q=''}else{st.q=s.tag;st.cat=''}st.year='';$('q').value=st.q;go('bills')}
+ if(s.own)own(+s.own).catch(()=>say('That did not work. Please try again.'));else if(s.open)show(s.open);else if(s.lv){st.lv=s.lv;mem.set('lv',s.lv);render()}else if(s.ls){if(st.ls===s.ls)st.ld*=-1;else{st.ls=s.ls;st.ld=s.ls==='no'||s.ls==='item'?1:-1}render()}else if(s.tab)go(s.tab);else if(s.view){tab=s.view;drawBill()}else if(s.cat!=null){st.cat=s.cat;render()}else if(s.tag){if(CATS.includes(s.tag)){st.cat=s.tag;st.q=''}else{st.q=s.tag;st.cat=''}st.year='';$('q').value=st.q;go('bills')}
  else if(s.rm){const [k,x]=s.rm.split('.');draft[k].splice(+x,1);drawForm()}
  else if(acts[s.do]){t.disabled=true;try{await acts[s.do]()}catch{say('That did not work. Please try again.')}finally{t.disabled=false}}});
 document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(k&&draft){const p=k.split('.');let o=draft;while(p.length>1)o=o[p.shift()];o[p[0]]=e.target.value}else if(e.target.id==='q'){st.q=e.target.value;render()}});
-document.addEventListener('change',e=>{const t=e.target,k={year:'year','p-when':'pw','p-cat':'pc','p-sort':'ps'}[t.id];if(k){st[k]=t.value;render()}else if(t.type==='file'&&t.dataset.restore!=null){const f=t.files[0];t.value='';if(f)restore(f)}else if(t.type==='file'){const f=[...t.files];t.value='';if(f.length)t.id==='more'?addPage(open,f):take(f)}});
+document.addEventListener('click',e=>{const t=e.target;if(t.type!=='file'||t.dataset.restore!=null)return;if(DEMO){e.preventDefault();ask('This is the demo. Close it to add your own bills.','Close demo','leave');return}pauseReader()},true);
+document.addEventListener('cancel',resumeReader,true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(resumeReader,1500)});addEventListener('focus',()=>setTimeout(resumeReader,1500));
+document.addEventListener('change',e=>{const t=e.target,k={year:'year','s-when':'sp','p-when':'pw','p-cat':'pc','p-sort':'ps'}[t.id];if(k){st[k]=t.value;render()}else if(t.type==='file'&&t.dataset.restore!=null){const f=t.files[0];t.value='';if(f)restore(f)}else if(t.type==='file'){const f=[...t.files];t.value='';resumeReader();if(DEMO)return;if(f.length)t.id==='more'?addPage(open,f):take(f)}});
 document.addEventListener('submit',async e=>{e.preventDefault();const id=open,d=draft,b=get(id);if(!b||!d)return;if(typeof d.tags==='string')d.tags=d.tags.split(',');
  const next={...body(b),...clean(d)};draft=null;show(id);
  try{await saveBill(id,next)}catch{if(open===id){draft=d;drawForm()}say('Not saved. Tap Save bill again.')}});
 const shape=v=>({...clean(v),created:String(v.created||new Date().toISOString()),updated:str(v.updated,40),copied:str(v.copied,40),dateok:v.dateok===true,status:['ok','new'].includes(v.status)?v.status:'unread',error:str(v.error,300),photos:Array.isArray(v.photos)?v.photos.map(String):[],pdf:str(v.pdf,64),id:String(v.id)});
 /* every visit to the demo starts again from the same ten bills */
 const seed=async()=>{if(DB!=='household-bills-demo')return;await new Promise((r,j)=>{const t=document.createElement('script');t.src='demo.js';t.onload=r;t.onerror=j;document.head.append(t)});
+ if((await tx('bills','readonly',s=>s.getAllKeys())).some(k=>!/^demo-\d+$/.test(k)))throw Error('own bills');
  await tx('bills','readwrite',s=>s.clear());await tx('files','readwrite',s=>s.clear());
  for(const b of demoBills()){const {id}=await assets.upload(await demoPhoto(b),{type:'image/jpeg'});await db.set(b.id,{...b,photos:[id]})}};
-const start=async()=>{setup=!DEMO&&!standalone&&!mem.get('skip');render();
+/* bills that were snapped inside the demo, before it stopped accepting photos, move to the real app */
+const rescue=async()=>{const D='household-bills-demo',R='household-bills';const known=await indexedDB.databases?.().catch(()=>null);if(known&&!known.some(d=>d.name===D))return 0;
+ const mine=(await tx('bills','readonly',s=>s.getAll(),D)).filter(b=>!/^demo-\d+$/.test(b.id));let n=0;
+ for(const b of mine){for(const f of [...(b.photos||[]),b.pdf].filter(Boolean)){const x=await tx('files','readonly',s=>s.get(f),D);if(x)await tx('files','readwrite',s=>s.put(x),R)}
+  await tx('bills','readwrite',s=>s.put(b),R);await tx('bills','readwrite',s=>s.delete(b.id),D);n++}return n};
+const refresh=async()=>{if(!loaded||document.hidden||draft||busy.size)return;const l=(await db.all()).map(shape);if(draft||busy.size)return;const sig=a=>JSON.stringify([...a].sort((x,y)=>x.id<y.id?-1:1));if(sig(l)!==sig(bills)){bills=l;if(open&&!get(open))open=null;render()}};
+document.addEventListener('visibilitychange',()=>refresh().catch(()=>{}));
+const start=async()=>{let moved=0;try{moved=await rescue()}catch{}setup=!DEMO&&!standalone&&!mem.get('skip');render();
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{for(let i=0;i<20&&!navigator.serviceWorker.controller;i++)await new Promise(r=>setTimeout(r,250));if(!setup)await fetchReader()}).catch(()=>{});
- try{if(DEMO)await seed();bills=(await db.all()).map(shape);loaded=true;if(bills.length)setup=false;render()}
+ try{if(DEMO)await seed();bills=(await db.all()).map(shape);loaded=true;if(bills.length)setup=false;render();
+  if(!DEMO){if(moved)say(`${moved===1?'1 bill you snapped in the demo was':moved+' bills you snapped in the demo were'} moved here.`);
+   /* finish readings that were cut off when the app closed; give up on one that keeps closing the app */
+   for(const b of bills.filter(b=>b.status==='unread'&&!b.error)){const t=mem.get('trying');if(t?.id===b.id&&t.n>1){mem.set('trying',null);await write(b.id,{...body(b),error:'Reading this photo was cut off twice. Tap Read again, or fill it in yourself.'})}else read(b.id)}}}
  catch{setup=false;render();$('sum').textContent='Your bills could not be opened. Close the app fully and open it again. If you are in Private Browsing, use a normal tab.'}};
 start();
 }</script></body></html>
