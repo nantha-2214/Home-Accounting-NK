@@ -49,7 +49,7 @@ const dates = (text, today) => { const out = [], add = (y, m, d) => { y = +y; if
   for (const m of text.matchAll(/(\d{1,2})[\s-]*([A-Za-z]{3})[a-z]*[\s,'-]*(\d{4}|\d{2})\b/g)) { const k = m[2].toLowerCase(), i = Math.max(MON.indexOf(k), MONE.indexOf(k)); if (i >= 0) add(m[3], i + 1, m[1]); }
   return out.map(d => ({ d, gap: Math.round((Date.parse(today) - Date.parse(d)) / 864e5) })); };
 
-const parseBill = (pages, { today, past = [] }) => {
+const parseBill = (pages, { today, past = [], mine = [] }) => {
   const rows = pages.flatMap((p, i) => rowsOf(p).map(r => (r.page = i, r))), all = rows.map(r => r.text).join('\n');
   const out = { shop: '', date: null, bill_no: '', payment: '', currency: /\bSGD\b|S\$/.test(all) ? 'SGD' : /\bUSD\b|US\$/.test(all) ? 'USD' : 'RM', total: null, items: [], adjustments: [], tags: [], notes: '' };
 
@@ -129,7 +129,7 @@ const parseBill = (pages, { today, past = [] }) => {
   // category: what this person chose before, then the item's words, then the kind of shop
   const key = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), before = new Map(), shops = {}; for (const b of past) for (const i of b.items || []) { before.set(key(i.name), i.category); if (key(b.shop || '') === key(out.shop)) shops[i.category] = (shops[i.category] || 0) + 1; }
   const usual = Object.entries(shops).sort((a, b) => b[1] - a[1])[0]?.[0], eat = EAT.test(out.shop), kind = SHOP.find(([re]) => re.test(out.shop))?.[1];
-  for (const i of out.items) i.category = before.get(key(i.name)) || (eat ? usual || 'Other' : kind === 'Appliances' ? usual || kind : ['Sundry', 'Appliances', 'Groceries'].find(k => WORDS[k].test(i.name)) || usual || kind || 'Other');
+  for (const i of out.items) i.category = before.get(key(i.name)) || mine.find(c => key(c).length > 2 && key(i.name + ' ' + out.shop).includes(key(c))) || (mine.includes(usual) && shops[usual] * 2 > Object.values(shops).reduce((a, b) => a + b, 0) ? usual : '') || (eat ? usual || 'Other' : kind === 'Appliances' ? usual || kind : ['Sundry', 'Appliances', 'Groceries'].find(k => WORDS[k].test(i.name)) || usual || kind || 'Other');
   const hay = out.shop + '\n' + out.items.map(i => i.name).join('\n'); out.tags = TAGS.filter(([re], k) => (!eat || k < 2) && re.test(hay)).map(t => t[1]).slice(0, 4);
   return out;
 };
