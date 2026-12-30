@@ -1,5 +1,5 @@
 /* Keeps the app and its bill reader on the phone. Change SHELL when the app's files change. */
-const SHELL = 'household-bills-app-15', READER = 'household-bills-reader-1';
+const SHELL = 'household-bills-app-16', READER = 'household-bills-reader-1';
 const FILES = ['./', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'ocr/parse.js', 'ocr/worker.js', 'lib/font-400.woff2', 'lib/font-500.woff2', 'lib/font-700.woff2', 'lib/xlsx.full.min.js'];
 const BIG = /\/ocr\/(ort|det|rec|chars)/;
 addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));

@@ -104,12 +104,19 @@ const parseBill = (pages, { today, past = [], mine = [] }) => {
   // totals: value nearest to the right of its label
   const valued = []; rows.forEach((r, i) => { if (i < Math.max(from - 1, 0) && hi >= 0) return; const cs = cells(r); cs.forEach((c, k) => { if (c.n != null) return; let v = cs.slice(k + 1).find(o => o.n != null); if (cs.slice(k + 1).some(o => o.n == null && (letters(o.text) > 2) && o.x0 < (v?.x0 ?? 0))) v = null; if (!v) { const m = /(-?\d[\d,]*\.\d{2})\s*$/.exec(c.text); if (m) v = { n: money(m[1]) }; } if (v) valued.push({ label: c.text, n: v.n, i }); }); });
   for (const re of TOTAL) { const c = valued.filter(v => v.i >= to - 1 && re.test(v.label) && !NOTOTAL.test(v.label) && v.n > 0); if (c.length) { const count = n => c.filter(v => v.n === n).length; out.total = c.reduce((a, b) => count(b.n) > count(a.n) || count(b.n) === count(a.n) && b.n > a.n ? b : a).n; break; } }
+  const listed = a => cents(a.reduce((s, i) => s + i.amount, 0)); if (out.total != null && out.items.length > 1 && listed(out.items) === 2 * cents(out.total)) { const l = out.items, n = l.length / 2, k = l.findLastIndex(i => cents(i.amount) === cents(out.total)), bad = l.findIndex(i => cents(i.amount) === cents(out.total) && i.name === 'Item not readable'); if (n % 1 === 0 && l.slice(0, n).every((i, x) => cents(i.amount) === cents(l[n + x].amount))) out.items = l[0].name === 'Item not readable' && n === 1 ? l.slice(1) : l.slice(0, n); else if (k >= 0) out.items = l.filter((_, i) => i !== (bad >= 0 ? bad : k)); }
   const sum = cents(out.items.reduce((s, i) => s + i.amount, 0)), cand = [...out.adjustments]; out.adjustments = [];
   valued.filter(v => v.i >= to).forEach(v => { if (NOTOTAL.test(v.label) && /sub/i.test(v.label) || /\btotal\b/i.test(v.label) || !v.n) return; const a = ADJ.find(([re]) => re.test(v.label)); if (a && !cand.some(c => c.label === a[1] && Math.abs(c.amount) === Math.abs(v.n))) cand.push({ label: a[1], amount: a[1] === 'Discount' ? -Math.abs(v.n) : v.n }); });
   if (out.total == null && out.items.length) out.notes = 'The total was not readable on the photo.';
   const c = cand.slice(0, 8); let pick = null;
   for (let m = 0; m < 1 << c.length && out.total != null; m++) { const s = c.filter((_, k) => m >> k & 1); if (sum + s.reduce((t, a) => t + cents(a.amount), 0) === cents(out.total) && (!pick || s.length < pick.length)) pick = s; }
   if (!pick) for (let m = 0; m < 1 << c.length && out.total != null; m++) { const s = c.map((a, k) => m >> k & 1 && a.label === 'Rounding' ? { ...a, amount: -a.amount } : a); if (sum + s.reduce((t, a) => t + cents(a.amount), 0) === cents(out.total)) { pick = s; break; } }
+  const subsets = !pick && out.total != null && out.items.length ? Array.from({ length: 1 << c.length }, (_, m) => c.filter((_, k) => m >> k & 1)).sort((a, b) => a.length - b.length) : [], left = s => cents(out.total) - sum - s.reduce((t, a) => t + cents(a.amount), 0);
+  // a charge with another name (packing, tips, parking), kept only when it makes the bill add up exactly
+  const extra = valued.filter(v => v.i >= to && v.n > 0 && letters(v.label) > 2 && !ADJ.some(([re]) => re.test(v.label)) && !/total|amount|amt|jumlah|cash|tunai|change|baki|balance|paid|pay|tender|receiv|visa|master|card|debit|credit|sav|point|excl|incl|taxable|qty|price|deposit|wallet|\btng\b/i.test(v.label));
+  for (const s of subsets) { const g = left(s), e = g > 0 && extra.find(v => cents(v.n) === g); if (e) { pick = [...s, { label: title(e.label.replace(/[\s:]+$/, '')).slice(0, 80), amount: e.n }]; break; } }
+  // cash bills in RM are rounded to 5 sen, often without printing it
+  if (!pick && out.currency === 'RM' && cents(out.total) % 5 === 0) for (const s of subsets) { const g = left(s); if (g && Math.abs(g) <= 2) { pick = [...s, { label: 'Rounding', amount: g / 100 }]; break; } }
   out.adjustments = pick || c.filter(a => a.label !== 'SST' && a.label !== 'GST');
 
   // shop: the biggest heading near the top
