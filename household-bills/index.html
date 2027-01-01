@@ -80,7 +80,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 @keyframes s{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){main>section,.busy::after{animation:none}}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.steps li:last-child{border:0}.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--fill);color:var(--ink);font-weight:700;font-size:15px;display:grid;place-items:center}
 .steps svg{display:inline-block;vertical-align:-5px;color:var(--ink)}.full{width:100%;margin-top:12px}details{margin-top:12px}summary{min-height:48px;display:flex;align-items:center;color:var(--ink);font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"\2212"}
-.scat{display:block;font-size:14px;font-weight:700;line-height:1.35;color:var(--c);overflow-wrap:anywhere}.scat.none{color:var(--soft);font-weight:400}
+.scat{display:block;font-size:16px;font-weight:700;line-height:1.35;color:var(--c);overflow-wrap:anywhere}.scat.none{color:var(--soft);font-weight:400}
 .band.sub{background:none;border-top:1px solid var(--line);padding-block:11px;font-size:15px}.sums.end{margin-top:12px;border-top:0}.sums.end dt:first-child,.sums.end dd:nth-child(2){font-size:18px;font-weight:700;color:var(--text)}
 </style></head><body>
 <header id="top"><div><h1 id="title">Household bills</h1><button id="addcat" class="tint violet" data-do="cats" hidden>+ Category</button></div></header>
@@ -652,7 +652,7 @@ const refresh=async()=>{if(!loaded||document.hidden||draft||busy.size)return;con
 document.addEventListener('visibilitychange',()=>refresh().catch(()=>{}).then(()=>{if(!document.hidden&&loaded&&!draft){if(!open)render();monthEnd()}}));
 /* updates. An installed app can stay open for days, so it asks for a newer version when it opens, when it comes back to the front and now and then.
    The new files are stored first; the page then reloads by itself, at the same place, only when nothing is being typed, picked, read or saved */
-const VER=24,VERDAY='2027-01-01';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
+const VER=25,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
 const during=async f=>{const j={at:Date.now()};jobsOn.add(j);try{return await f()}finally{jobsOn.delete(j)}};
 const sess={get:k=>{try{return JSON.parse(sessionStorage.getItem('hb-'+k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem('hb-'+k,JSON.stringify(v))}catch{}}};
 const occupied=()=>!loaded||!!draft||busy.size>0||failed.length>0||picking||!!hold||[...jobsOn].some(j=>Date.now()-j.at<6e5)||!!document.querySelector('dialog[open]')||!!$('msg').querySelector('button:not([data-do=ok])')&&!$('msg').hidden||/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');
