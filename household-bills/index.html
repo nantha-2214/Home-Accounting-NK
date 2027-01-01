@@ -116,7 +116,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 <button data-tab="stmt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></svg>Statement</button>
 <button data-tab="print"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H3V9h18v8h-4M7 14h10v7H7z"/></svg>Print</button>
 </div></nav><div class="bar" id="acts" hidden><div></div></div></div>
-<script src="ocr/parse.js?v=17"></script>
+<script src="ocr/parse.js?v=18"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),BASE=['Sundry','Groceries','Appliances','Other'],CATS=[...BASE];
@@ -338,16 +338,42 @@ const dataUrl=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.r
 const bare=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),likeness=(a,b)=>{if(a===b)return 1;if(!a||!b)return 0;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return 1-p[b.length]/Math.max(a.length,b.length)};
 const sameName=(a,b)=>{const x=bare(a),y=bare(b);return x.replace(/\D/g,'')===y.replace(/\D/g,'')&&likeness(x,y)>=.8};
 const unread=i=>/^(item not readable|purchase|new item)?$/i.test((i.name||'').trim());
-const apart=(a,b)=>{const x=bare(a.bill_no),y=bare(b.bill_no),p=bare(a.shop),q=bare(b.shop);return !!(x&&y&&x!==y)||!!(p&&q&&likeness(p,q)<.7)||(a.both||[]).includes(b.id)||(b.both||[]).includes(a.id)};
-const sameBill=(a,b)=>{if(!a.date||a.date!==b.date||!(a.total>0)||!(b.total>0)||c100(a.total)!==c100(b.total)||a.currency!==b.currency||!a.items.length||a.items.length!==b.items.length||apart(a,b))return false;
- const left=[...b.items];return [...a.items,...b.items].every(i=>!unread(i))&&a.items.every(i=>{const k=left.findIndex(o=>c100(o.amount)===c100(i.amount)&&(i.qty==null||o.qty==null||i.qty===o.qty)&&sameName(i.name,o.name));if(k<0)return false;left.splice(k,1);return true})};
-/* which copy stays: a saved one, then the one the person corrected, then the one with more details, then the older */
-const worth=b=>[isOk(b)?1:0,(b.sumok?1:0)+(b.dateok?1:0)+(off(b)?0:1)+b.items.filter(i=>i.cs).length,[b.shop,b.bill_no,b.payment,b.notes,...b.tags,...b.items.map(i=>i.warranty_until),...b.photos].filter(Boolean).length,-(Date.parse(b.created)||0)];
-const better=(a,b)=>{const x=worth(a),y=worth(b),k=x.findIndex((v,i)=>v!==y[i]);return k<0||x[k]>y[k]?[a,b]:[b,a]};
+/* bill numbers: letters often read as digits count as those digits. Two numbers of the same kind that differ mean two bills;
+   a number of another kind is usually a different number printed on the same paper, so it proves nothing */
+const numKey=t=>bare(t).replace(/[odq]/g,'0').replace(/[il]/g,'1').replace(/s/g,'5').replace(/b/g,'8').replace(/z/g,'2').replace(/g/g,'6').replace(/\D/g,''),within=(a,b)=>{let i=0;for(const c of b)if(c===a[i])i++;return i===a.length};
+const sameNo=(a,b)=>{const x=numKey(a.bill_no),y=numKey(b.bill_no);if(!x||!y)return null;if(x===y)return x.length>3?true:null;const [p,q]=x.length<y.length?[x,y]:[y,x];if(p.length>4&&q.length-p.length<4&&q.length!==p.length&&within(p,q))return true;if(q.length-p.length>1)return null;
+ if(q.length===p.length&&p.length>4){const d=[...p].map((c,i)=>c===q[i]?-1:i).filter(i=>i>=0);if(d.length===1&&d[0]<p.length-2)return true}return false};
+const apart=(a,b)=>{const p=bare(a.shop),q=bare(b.shop);return sameNo(a,b)===false||!!(p&&q&&likeness(p,q)<.7)||(a.both||[]).includes(b.id)||(b.both||[]).includes(a.id)};
+const trimName=t=>String(t||'').replace(/^\s*\d{1,2}[.)]?\s+(?=\S)/,'').replace(/(?:\s\d{1,3})?\s\d[\d,. ]*[.,]\d{2}(?=\s|$)/g,' ');
+const near=(a,b)=>{const x=bare(trimName(a)),y=bare(trimName(b)),n=Math.min(x.length,y.length);return n>3&&(likeness(x,y)>=.7||n>11&&likeness(x.slice(0,n),y.slice(0,n))>=.6)};
+const alike=(a,b)=>{const x=trimName(a),y=trimName(b);return sameName(x,y)||bare(x).length>19&&bare(y).length>19&&likeness(bare(x),bare(y))>=.9};
+const addsUp=b=>b.total!=null&&b.items.length>0&&(!diff(b)||!!cashRound(b)),real=b=>b.items.filter(i=>!unread(i));
+/* one copy can hold the price of one piece where the other holds the line amount */
+const perPiece=(a,b)=>{const [l,h]=a.amount<b.amount?[a,b]:[b,a];return l.qty>1&&l.amount!==h.amount&&c100(l.amount*l.qty)===c100(h.amount)};
+const pairs=(a,b,name,money)=>{const left=[...b],out=[];for(const i of a){const k=left.findIndex(o=>name(i.name,o.name)&&money(i,o));if(k>=0)out.push([i,left.splice(k,1)[0]])}return out};
+const sameBill=(a,b)=>{if(!a.date||a.date!==b.date||a.currency!==b.currency||apart(a,b))return false;
+ const ra=real(a),rb=real(b),num=sameNo(a,b),shop=!!(bare(a.shop)&&bare(b.shop)),ok=[addsUp(a),addsUp(b)],few=Math.min(ra.length,rb.length),even=(i,o)=>c100(i.amount)===c100(o.amount),any=()=>true;
+ if(a.total>0&&b.total>0&&c100(a.total)===c100(b.total)){
+  if(ra.length&&ra.length===a.items.length&&a.items.length===b.items.length&&rb.length===b.items.length&&pairs(ra,rb,alike,even).length===ra.length)return true;
+  if(!shop)return false;
+  if(!ra.length&&!rb.length)return num===true;
+  if(!few)return true;
+  return (num===true||ok[0]!==ok[1])&&pairs(ra,rb,near,any).length>0}
+ // the totals differ or one was not read: only when everything else says it is the same paper
+ if(!shop||!few)return false;
+ if(num===true&&pairs(ra,rb,near,any).length===few)return true;
+ const all=ra.length===rb.length?pairs(ra,rb,near,(i,o)=>even(i,o)||perPiece(i,o)):[];return all.length===few&&(ok[0]!==ok[1]||all.some(p=>perPiece(...p)))};
+/* which copy stays: one that was read well, then a saved one, then the one the person corrected, then the one with more details, then the older */
+const good=b=>real(b).length===b.items.length&&(addsUp(b)||b.items.length>0&&b.total!=null&&!off(b))?1:0;
+const worth=b=>[good(b),addsUp(b)?1:0,isOk(b)?1:0,(b.sumok?1:0)+(b.dateok?1:0)+b.items.filter(i=>i.cs).length,[b.shop,b.bill_no,b.payment,b.notes,...b.tags,...b.items.map(i=>i.warranty_until),...b.photos].filter(Boolean).length,-(Date.parse(b.created)||0)];
+const better=(a,b)=>{const pp=pairs(a.items,b.items,near,perPiece);if(pp.length)return pp[0][0].amount>pp[0][1].amount?[a,b]:[b,a];const x=worth(a),y=worth(b),k=x.findIndex((v,i)=>v!==y[i]);return k<0||x[k]>y[k]?[a,b]:[b,a]};
+/* the copy that stays takes over the categories and the saved state of the one that goes */
+const takeOver=(keep,drop)=>{if(isOk(keep)||!isOk(drop))return null;const one=[...new Set(drop.items.map(i=>i.category))],ps=pairs(keep.items,drop.items,near,()=>true);
+ const items=keep.items.map(i=>{if(i.cs)return i;const m=ps.find(p=>p[0]===i),c=m?m[1].category:one.length===1?one[0]:'';return c?{...i,category:c,cs:true}:i});return {...body(keep),items,status:items.every(i=>i.cs)?'ok':keep.status,notes:keep.notes||drop.notes,tags:[...new Set([...keep.tags,...drop.tags])].slice(0,12)}};
 let lastGone=[],deduping=false;const dedupe=async quiet=>{if(!loaded||draft||deduping||setup)return 0;deduping=true;const out=[];
  try{const ready=b=>b.status!=='unread'&&!busy.has(b.id);
   for(let again=true;again&&!draft;){again=false;const l=bills.filter(ready);search:for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(sameBill(l[i],l[j])){const [keep,drop]=better(l[i],l[j]),d={...body(drop),dup:keep.id,dupat:new Date().toISOString()};
-   await db.set(drop.id,d);bills=bills.filter(b=>b.id!==drop.id);extras.push({...d,id:drop.id});out.push(drop.id);if(open===drop.id){open=keep.id;tab='view';last=''}again=true;break search}}}
+   const t=takeOver(keep,drop);if(t){await db.set(keep.id,t);bills=bills.map(b=>b.id===keep.id?{...t,id:keep.id}:b)}await db.set(drop.id,d);bills=bills.filter(b=>b.id!==drop.id);extras.push({...d,id:drop.id});out.push(drop.id);if(open===drop.id){open=keep.id;tab='view';last=''}again=true;break search}}}
  catch{}finally{deduping=false}
  if(out.length){lastGone=out;render();if(!quiet){ask(out.length===1?'Duplicate removed. One copy is kept.':`${out.length} duplicates removed. One copy of each is kept.`,out.length===1?'Undo':'See',out.length===1?'undup':'dups')}}
  return out.length};
@@ -652,7 +678,7 @@ const refresh=async()=>{if(!loaded||document.hidden||draft||busy.size)return;con
 document.addEventListener('visibilitychange',()=>refresh().catch(()=>{}).then(()=>{if(!document.hidden&&loaded&&!draft){if(!open)render();monthEnd()}}));
 /* updates. An installed app can stay open for days, so it asks for a newer version when it opens, when it comes back to the front and now and then.
    The new files are stored first; the page then reloads by itself, at the same place, only when nothing is being typed, picked, read or saved */
-const VER=25,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
+const VER=26,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
 const during=async f=>{const j={at:Date.now()};jobsOn.add(j);try{return await f()}finally{jobsOn.delete(j)}};
 const sess={get:k=>{try{return JSON.parse(sessionStorage.getItem('hb-'+k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem('hb-'+k,JSON.stringify(v))}catch{}}};
 const occupied=()=>!loaded||!!draft||busy.size>0||failed.length>0||picking||!!hold||[...jobsOn].some(j=>Date.now()-j.at<6e5)||!!document.querySelector('dialog[open]')||!!$('msg').querySelector('button:not([data-do=ok])')&&!$('msg').hidden||/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');
