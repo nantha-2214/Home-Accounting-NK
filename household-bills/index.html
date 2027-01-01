@@ -116,7 +116,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 <button data-tab="stmt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></svg>Statement</button>
 <button data-tab="print"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H3V9h18v8h-4M7 14h10v7H7z"/></svg>Print</button>
 </div></nav><div class="bar" id="acts" hidden><div></div></div></div>
-<script src="ocr/parse.js?v=18"></script>
+<script src="ocr/parse.js?v=19"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),BASE=['Sundry','Groceries','Appliances','Other'],CATS=[...BASE];
@@ -351,7 +351,10 @@ const addsUp=b=>b.total!=null&&b.items.length>0&&(!diff(b)||!!cashRound(b)),real
 /* one copy can hold the price of one piece where the other holds the line amount */
 const perPiece=(a,b)=>{const [l,h]=a.amount<b.amount?[a,b]:[b,a];return l.qty>1&&l.amount!==h.amount&&c100(l.amount*l.qty)===c100(h.amount)};
 const pairs=(a,b,name,money)=>{const left=[...b],out=[];for(const i of a){const k=left.findIndex(o=>name(i.name,o.name)&&money(i,o));if(k>=0)out.push([i,left.splice(k,1)[0]])}return out};
-const sameBill=(a,b)=>{if(!a.date||a.date!==b.date||a.currency!==b.currency||apart(a,b))return false;
+const utilOf=b=>{const t=b.shop+' '+b.items.map(i=>i.name).join(' ');return /tenaga nasional|\btnb\b|elektrik|electricity/i.test(t)?'e':/air selangor|syabas|bil air\b|water bill/i.test(t)?'w':''};
+const sameBill=(a,b)=>{if(!a.date||a.date!==b.date||a.currency!==b.currency)return false;
+ if(a.total>0&&c100(a.total)===c100(b.total||0)&&a.items.length===1&&b.items.length===1&&utilOf(a)&&utilOf(a)===utilOf(b))return sameNo(a,b)!==false&&!(a.both||[]).includes(b.id)&&!(b.both||[]).includes(a.id);
+ if(apart(a,b))return false;
  const ra=real(a),rb=real(b),num=sameNo(a,b),shop=!!(bare(a.shop)&&bare(b.shop)),ok=[addsUp(a),addsUp(b)],few=Math.min(ra.length,rb.length),even=(i,o)=>c100(i.amount)===c100(o.amount),any=()=>true;
  if(a.total>0&&b.total>0&&c100(a.total)===c100(b.total)){
   if(ra.length&&ra.length===a.items.length&&a.items.length===b.items.length&&rb.length===b.items.length&&pairs(ra,rb,alike,even).length===ra.length)return true;
@@ -678,7 +681,7 @@ const refresh=async()=>{if(!loaded||document.hidden||draft||busy.size)return;con
 document.addEventListener('visibilitychange',()=>refresh().catch(()=>{}).then(()=>{if(!document.hidden&&loaded&&!draft){if(!open)render();monthEnd()}}));
 /* updates. An installed app can stay open for days, so it asks for a newer version when it opens, when it comes back to the front and now and then.
    The new files are stored first; the page then reloads by itself, at the same place, only when nothing is being typed, picked, read or saved */
-const VER=26,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
+const VER=27,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
 const during=async f=>{const j={at:Date.now()};jobsOn.add(j);try{return await f()}finally{jobsOn.delete(j)}};
 const sess={get:k=>{try{return JSON.parse(sessionStorage.getItem('hb-'+k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem('hb-'+k,JSON.stringify(v))}catch{}}};
 const occupied=()=>!loaded||!!draft||busy.size>0||failed.length>0||picking||!!hold||[...jobsOn].some(j=>Date.now()-j.at<6e5)||!!document.querySelector('dialog[open]')||!!$('msg').querySelector('button:not([data-do=ok])')&&!$('msg').hidden||/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');

@@ -21,6 +21,11 @@ const EAT = /restau?rant|restoran|cafe|kafe|coffee|kopitiam|bistro|kitchen|dapur
 const SHOP = [[EAT, 'Other'], [/mart|market|grocer|pasar|mydin|lotus|aeon|econsave|giant|tesco|jaya|provision|runcit|fresh/i, 'Groceries'], [/electric|elektrik|lighting|senheng|harvey|digital|computer|appliance|audio/i, 'Appliances'], [/hardware|\bdiy\b|pharma|farmasi|guardian|watson|stationer|book|daiso|household|kedai besi/i, 'Sundry']];
 const TAGS = [[EAT, 'eating out'], [/take\s*-?\s*away|tapau|bungkus/i, 'takeaway'], [/lamp|light|led\b|bulb|fan\b|kipas/i, 'lighting and fans'], [/soap|detergent|clean|bleach|mop|sabun|dishwash/i, 'cleaning'], [/shampoo|tooth|lotion|razor|soap|colgate/i, 'toiletries'], [/diaper|baby|lampin/i, 'baby'], [/pharma|farmasi|panadol|vitamin|tablet/i, 'health'], [/hardware|paint|screw|pipe|nail|cement|\bdiy\b/i, 'home repair'], [/kettle|cooker|blender|oven|fridge|fryer/i, 'kitchen'], [/chicken|fish|ayam|ikan|beef|vege|sayur|fruit|onion|egg|telur/i, 'fresh food'], [/petrol|petronas|shell|diesel/i, 'fuel'], [/laptop|phone|charger|computer|printer/i, 'electronics']];
 
+// household bills that arrive by post: the paper is full of addresses and payment notes, so the bill is one clear line
+const UTIL = [['Electricity bill', /tenaga\s*nasional|\btnb\b|bil\s*elektrik|electricity\s*bill|sabah\s*electricity|sarawak\s*energy/i, /electric|elektrik/i], ['Sewerage bill', /indah\s*water|bil\s*pembet/i, /sewer|water/i], ['Water bill', /air\s*selangor|syabas|bil\s*air\b|water\s*bill|ranhill\s*saj|perbadanan\s*bekalan\s*air/i, /water|\bair\b/i], ['Internet bill', /\bunifi\b|telekom\s*malaysia|time\s*dotcom/i, /internet|wifi|unifi|phone/i], ['Phone bill', /\b(maxis|celcom|celcomdigi|digi|u\s*mobile)\b.*\b(bil|bill|statement)\b|\b(bil|bill)\b.*\b(maxis|celcom|celcomdigi|digi|u\s*mobile)\b/i, /phone|mobile|telefon/i], ['Gas bill', /gas\s*malaysia|bil\s*gas/i, /\bgas\b/i]];
+const UTILPAPER = /no\.?\s*ak(aun|aim)|account\s*(no|number)|no\.?\s*invois|\bbil\s*(elektrik|air|semasa|anda)\b|current\s*(bill|charges)|caj\s*semasa|tunggakan|bill\s*(date|statement)|tarikh\s*bil|tempoh\s*bil|kwh/i;
+const utility = (text, head) => UTILPAPER.test(text) && !/\b(qty|kuantiti)\b/i.test(text) ? UTIL.find(u => u[1].test(head)) || UTIL.find(u => u[1].test(text.replace(/\n/g, '  ')) && /\bbil\b|\bbill\b|kwh/i.test(text) && /account|akaun|invois|invoice/i.test(text)) : null;
+
 const title = s => s.replace(/\s+/g, ' ').trim().replace(/[A-Za-z][A-Za-z']*/g, w => w === w.toUpperCase() && w.length > 1 && !/^(LED|DC|AC|TV|KFC|DIY|PVC|USB|KL|II|III|UHT)$/.test(w) && /[AEIOUY]/.test(w) || /^(SDN|BHD)$/.test(w) ? w[0] + w.slice(1).toLowerCase() : w);
 
 const rowsOf = r => { // boxes on one printed line, allowing for a tilted photo
@@ -127,6 +132,12 @@ const parseBill = (pages, { today, past = [], mine = [] }) => {
   const names = head.flatMap((r, i) => r.map(l => { const t = l.text; if (letters(t) < 3 || /^(tax\s*)?(invoice|receipt|sales order|cash bill|customer copy|resit|official|welcome|thank)/i.test(t)) return null; return { t, y: r.y, l, s: l.h / Math.max(20, hmax) * 2 + (/sdn|bhd|enterprise|trading|restau?rant|restoran|mart|store|kedai|pharmacy|farmasi|hardware|cafe|electric/i.test(t) ? 1.2 : 0) + (i < 3 ? .8 : i < 6 ? .3 : 0) - (META.test(t) ? 2 : 0) - (/\d{4,}/.test(t) ? 1 : 0) - (/bank/i.test(t) ? 1 : 0) }; }).filter(Boolean)).sort((a, b) => b.s - a.s);
   if (names[0]?.s > .8) out.shop = title(names[0].t.replace(/\(?\b\d{6,}.*$/, '').trim());
 
+  const util = utility(all, rows.slice(0, 8).map(r => r.text).join('  '));
+  if (util) { const one = out.items.length === 1 ? out.items[0].amount : null, n = one && !out.adjustments.length ? one : out.total ?? one;
+    out.items = n ? [{ name: util[0], qty: null, unit: '', amount: n, warranty_until: null }] : []; out.adjustments = []; out.util = util;
+    if (util[0] === 'Electricity bill' && !/sabah\s*elec|sarawak\s*energy|\bsesb\b/i.test(all)) out.shop = 'Tenaga Nasional (TNB)'; else if (/^(bil|bill)\b/i.test(out.shop)) out.shop = ''; }
+  const inv = util && /no\.?\s*invois\D{0,12}(\d{6,})/i.exec(all);
+
   const ds = rows.flatMap((r, i) => dates(r.text, today).map(d => ({ ...d, lab: /date|tarikh/i.test(r.text), i }))), okd = ds.filter(d => d.gap >= -1 && d.gap < 400);
   out.date = (okd.find(d => d.lab) || okd[0] || ds.find(d => d.gap >= -1))?.d || null;
   for (const r of rows) { for (const [k, l] of r.entries()) { const m = /\b(?:invoice|inv|bill|receipt|rcpt|resit|document|doc|order|trans(?:action)?|trx|ref(?:erence)?|slip|cash\s*bill)\.?\s*(?:no|num(?:ber)?|id|#)?\s*\.?\s*[:#.]?\s*(.*)$|^no\.?\s*:\s*(.*)$/i.exec(l.text); if (!m || !/no|num|#|:|id/i.test(l.text) || /table|phone|tel/i.test(l.text)) continue; const v = [(m[1] ?? m[2]) || '', r[k + 1]?.text || ''].map(s => s.replace(/^[:\s.]+/, '').split(/\s{1,}/)[0]).find(s => /\d{2,}/.test(s) && !dates(s, today).length); if (v) { out.bill_no = v; break; } } if (out.bill_no) break; }
@@ -140,7 +151,8 @@ const parseBill = (pages, { today, past = [], mine = [] }) => {
   const key = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), before = new Map(), shops = {}; for (const b of past) for (const i of b.items || []) { before.set(key(i.name), i.category); if (key(b.shop || '') === key(out.shop)) shops[i.category] = (shops[i.category] || 0) + 1; }
   const usual = Object.entries(shops).sort((a, b) => b[1] - a[1])[0]?.[0], eat = EAT.test(out.shop), kind = SHOP.find(([re]) => re.test(out.shop))?.[1];
   for (const i of out.items) i.category = before.get(key(i.name)) || mine.find(c => key(c).length > 2 && key(i.name + ' ' + out.shop).includes(key(c))) || (mine.includes(usual) && shops[usual] * 2 > Object.values(shops).reduce((a, b) => a + b, 0) ? usual : '') || (eat ? usual || 'Other' : kind === 'Appliances' ? usual || kind : ['Sundry', 'Appliances', 'Groceries'].find(k => WORDS[k].test(i.name)) || usual || kind || 'Other');
-  const hay = out.shop + '\n' + out.items.map(i => i.name).join('\n'); out.tags = TAGS.filter(([re], k) => (!eat || k < 2) && re.test(hay)).map(t => t[1]).slice(0, 4);
+  if (util) { const c = mine.find(c => util[2].test(c)) || mine.find(c => /utilit/i.test(c)); if (c) for (const i of out.items) i.category = c; else for (const i of out.items) i.category = usual || 'Other'; }
+  const hay = out.shop + '\n' + out.items.map(i => i.name).join('\n'); if (inv) out.bill_no = inv[1]; out.tags = util ? ['utilities'] : TAGS.filter(([re], k) => (!eat || k < 2) && re.test(hay)).map(t => t[1]).slice(0, 4); delete out.util;
   return out;
 };
 root.parseBill = parseBill; root.billRows = rowsOf; if (typeof module !== 'undefined') module.exports = { parseBill, rowsOf };
