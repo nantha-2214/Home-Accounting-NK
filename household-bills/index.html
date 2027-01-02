@@ -134,7 +134,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 <button data-tab="stmt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></svg>Statement</button>
 <button data-tab="print"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H3V9h18v8h-4M7 14h10v7H7z"/></svg>Print</button>
 </div></nav><div class="bar" id="acts" hidden><div></div></div></div>
-<script src="ocr/parse.js?v=19"></script>
+<script src="ocr/parse.js?v=20"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),BASE=['Sundry','Groceries','Appliances','Other'],CATS=[...BASE];
@@ -575,7 +575,9 @@ const askCat=d=>{const todo=d.items.filter(i=>!i.cs);if(d.items.length&&!todo.le
  return new Promise(done=>openWhich({d,done,names:todo.map(i=>i.name),rest:d.items.length-todo.length,each:false,at:null,one:'',per:todo.map(()=>'')}))};
 /* Edit: tap the category of one item, then a big button. It can cover every item at once */
 const pickCat=x=>{const i=draft.items[x];openWhich({pick:x,name:i?i.name||'New item':'',one:i?.cs?i.category:'',all:false,many:draft.items.length})};
-const setPick=c=>{const {pick:x,all}=ww;endWhich(null);if(!draft)return;if(x==='whole'){draft.items.push({name:'Purchase',category:c,qty:1,unit:'',amount:num(draft.total)||0,warranty_until:null,cs:true});draft.sumok=0;drawForm();return}
+/* one line for a bill whose items were not read: the price before its discount and charges, so that the bill adds up */
+const whole=d=>{const t=c100(d.total),n=t-d.adjustments.reduce((s,a)=>s+c100(a.amount),0);return(n>0?n:t)/100};
+const setPick=c=>{const {pick:x,all}=ww;endWhich(null);if(!draft)return;if(x==='whole'){draft.items.push({name:'Purchase',category:c,qty:1,unit:'',amount:whole(draft),warranty_until:null,cs:true});draft.sumok=0;drawForm();return}
  draft.items.forEach((i,n)=>{if(!all&&n!==+x)return;i.category=c;i.cs=true;for(const b of document.querySelectorAll(`[data-pick="${n}"]`)){b.className='pk '+hue(c);b.value=c;b.firstChild.textContent=c}});$('cathint').textContent=catHint(draft)};
 const listed=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const drawWhich=()=>{const w=ww,pickOne=w.pick!=null,n=w.names?.length,at=w.at!=null,d=w.d,cur=at?w.per[w.at]:w.one;
@@ -593,7 +595,7 @@ $('which').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  if(s.wrow){ww.at=+s.wrow;drawWhich();$('which').scrollTop=0;return}
  if('weach'in s||'wall'in s){ww.each='weach'in s;if(ww.each&&ww.one)ww.per=ww.per.map(v=>v||ww.one);drawWhich();$('which').scrollTop=0;return}
  if('wno'in s){if(ww.at!=null){ww.at=null;drawWhich()}else endWhich(null);return}
- if('wyes'in s){const {d,each,one,per}=ww;if(each?per.some(v=>!v):!one)return;let k=0;endWhich({...d,items:d.items.length?d.items.map(i=>i.cs?i:{...i,category:each?per[k++]:one,cs:true}):[{name:'Purchase',category:one,qty:1,unit:'',amount:d.total||0,warranty_until:null,cs:true}],...(d.items.length?{}:{sumok:0})})}});
+ if('wyes'in s){const {d,each,one,per}=ww;if(each?per.some(v=>!v):!one)return;let k=0;endWhich({...d,items:d.items.length?d.items.map(i=>i.cs?i:{...i,category:each?per[k++]:one,cs:true}):[{name:'Purchase',category:one,qty:1,unit:'',amount:whole(d),warranty_until:null,cs:true}],...(d.items.length?{}:{sumok:0})})}});
 /* nothing is removed without this question first; the safe answer is the main button */
 let onSure=null,sureAt=0;const sure=(t,p,no,yes,f)=>{$('sure-t').textContent=t;$('sure-p').textContent=p;const [n,y]=$('sure').querySelectorAll('button');n.textContent=no;y.textContent=yes;onSure=f;sureAt=Date.now();$('sure').showModal();n.focus()};
 $('sure').addEventListener('close',()=>{onSure=null});
@@ -762,7 +764,7 @@ const refresh=async()=>{if(!loaded||document.hidden||draft||busy.size)return;con
 document.addEventListener('visibilitychange',()=>refresh().catch(()=>{}).then(()=>{if(!document.hidden&&loaded&&!draft){if(!open)render();monthEnd()}}));
 /* updates. An installed app can stay open for days, so it asks for a newer version when it opens, when it comes back to the front and now and then.
    The new files are stored first; the page then reloads by itself, at the same place, only when nothing is being typed, picked, read or saved */
-const VER=39,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
+const VER=40,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
 const during=async f=>{const j={at:Date.now()};jobsOn.add(j);try{return await f()}finally{jobsOn.delete(j)}};
 const sess={get:k=>{try{return JSON.parse(sessionStorage.getItem('hb-'+k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem('hb-'+k,JSON.stringify(v))}catch{}}};
 const occupied=()=>!loaded||!!draft||busy.size>0||failed.length>0||picking||!!hold||[...jobsOn].some(j=>Date.now()-j.at<6e5)||!!document.querySelector('dialog[open]')||!!$('msg').querySelector('button:not([data-do=ok])')&&!$('msg').hidden||/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');
