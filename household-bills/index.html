@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Household bills</title>
 <meta name="description" content="Snap household bills, check them and keep them as PDFs on this phone."><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Household bills"><meta name="theme-color" content="#f4f3f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111219" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Household bills"><meta name="theme-color" content="#1b3596" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1a2b73" media="(prefers-color-scheme:dark)">
 <meta property="og:title" content="Household bills"><meta property="og:description" content="Snap, read and keep your bills on your phone. Open in Safari or Chrome, then add it to your Home Screen."><meta property="og:image" content="https://nantha-2214.github.io/Home-Accounting-NK/household-bills/icons/512.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png">
 <style>
 @font-face{font-family:"Righteous";font-weight:400;font-display:swap;src:url(lib/title.woff2) format("woff2")}@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(lib/font-400.woff2) format("woff2")}@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(lib/font-500.woff2) format("woff2")}@font-face{font-family:"Hanken Grotesk";font-weight:700;font-display:swap;src:url(lib/font-700.woff2) format("woff2")}
@@ -95,6 +95,26 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 #wise{margin:2px 0 12px;font-size:16px;font-weight:500;color:var(--green)}#hi{margin:0;font-size:20px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 #by{margin:14px 0 0;text-align:center;font-weight:500}
 #top:not(.sub) h1{font-family:"Righteous","Hanken Grotesk",system-ui,sans-serif;font-weight:400;font-size:27px;letter-spacing:0;line-height:1.3}@media(max-width:350px){#top:not(.sub) h1{font-size:22px}}#quick>*{justify-content:flex-start}
+/* the royal blue and gold look */
+/* shared by every look */
+#sum{grid-auto-columns:auto;justify-content:space-between}#sum b{font-size:18px;letter-spacing:-.02em}
+#quick>*{box-shadow:var(--sh)}.card,.group,#trio button{box-shadow:var(--sh)}
+:root{--bg:light-dark(#eff3fb,#0f1322);--paper:light-dark(#fff,#1a2036);--fill:light-dark(#e3e9f7,#273052);--line:light-dark(#dfe5f3,#2e3859);--ink:light-dark(#1b3596,#b5c5ff);--main:light-dark(#1b3596,#4560d6);--band:light-dark(#1b3596,#1a2b73);--gold:#ffc233;--text:light-dark(#121a33,#eef1fb);--soft:light-dark(#55607d,#a9b3cf);--r:16px;--sh:0 1px 2px #1b35960f,0 4px 14px #1b35960d}
+#top{background:var(--band);color:#fff}#addcat{background:#ffffff1f!important;border-color:#ffffff4d!important;color:#fff!important}
+#hi,#wise{background:var(--band);color:#fff;margin:0 -16px;padding:6px 16px 0;box-shadow:none}#hi{margin-top:-4px;font-size:21px}#wise{color:var(--gold);padding:2px 16px 14px;font-weight:700}
+#slim{width:calc(100% + 32px);margin:0 -16px 16px;padding:4px 16px 20px;border-radius:0 0 26px 26px;background:var(--band);color:#cfd9ff}#sum{background:#ffffff1a;border-radius:16px;padding:12px 16px}#slimgo:not([hidden]){background:var(--gold);color:#17235c;min-height:70px;border-radius:16px;width:66px;font-size:13px}#sum b{font-size:18px}
+#scanb{background:var(--gold);border-color:var(--gold);color:#17235c;box-shadow:0 6px 16px #d9960030}
+#quick span{background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);border-radius:50%;width:48px;height:48px}#quick>*{font-weight:700}
+#trio button{background:var(--paper);border-color:var(--paper);color:var(--text)}#trio svg{color:var(--c)}
+#snapl span{background:var(--gold);color:#17235c}
+.band:not(.sub){background:light-dark(#dbe4fb,#2a3768);color:var(--ink);font-size:15px}
+.scat{display:inline-block;width:fit-content;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:8px;padding:2px 9px;margin-bottom:3px;font-size:15px}.scat.none{background:var(--fill)}.srow b{display:grid}.srow .num{font-weight:700}
+#stmt,#bills,#print,#warr,#share,#chart,#dups,#help,#settings,#bill{padding-top:12px}
+/* the blue top runs to both edges on wide screens */
+@media(min-width:680px){#hi,#wise{box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}#slim{border-radius:0;box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}}
+#hi,#wise{margin-left:calc(-16px - var(--sl));margin-right:calc(-16px - var(--sr));padding-left:calc(16px + var(--sl));padding-right:calc(16px + var(--sr))}#wise{margin-top:-1px;padding-top:3px}#slim{width:calc(100% + 32px + var(--sl) + var(--sr));margin:-1px calc(-16px - var(--sr)) 16px calc(-16px - var(--sl));padding:5px calc(16px + var(--sr)) 20px calc(16px + var(--sl))}
+.hero{background:var(--band)}#bars .now i{background:var(--gold)}#bars .now{color:var(--gold)}
+#setup{padding-top:12px}#upd{margin-top:12px!important}
 </style></head><body>
 <header id="top"><div><h1 id="title">Household bills</h1><button id="addcat" class="tint violet" data-do="cats" hidden>+ Category</button></div></header>
 <div id="paper" aria-hidden="true"></div><div id="msg" role="alert" hidden></div>
@@ -764,7 +784,7 @@ const refresh=async()=>{if(!loaded||document.hidden||draft||busy.size)return;con
 document.addEventListener('visibilitychange',()=>refresh().catch(()=>{}).then(()=>{if(!document.hidden&&loaded&&!draft){if(!open)render();monthEnd()}}));
 /* updates. An installed app can stay open for days, so it asks for a newer version when it opens, when it comes back to the front and now and then.
    The new files are stored first; the page then reloads by itself, at the same place, only when nothing is being typed, picked, read or saved */
-const VER=40,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
+const VER=41,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
 const during=async f=>{const j={at:Date.now()};jobsOn.add(j);try{return await f()}finally{jobsOn.delete(j)}};
 const sess={get:k=>{try{return JSON.parse(sessionStorage.getItem('hb-'+k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem('hb-'+k,JSON.stringify(v))}catch{}}};
 const occupied=()=>!loaded||!!draft||busy.size>0||failed.length>0||picking||!!hold||[...jobsOn].some(j=>Date.now()-j.at<6e5)||!!document.querySelector('dialog[open]')||!!$('msg').querySelector('button:not([data-do=ok])')&&!$('msg').hidden||/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');
