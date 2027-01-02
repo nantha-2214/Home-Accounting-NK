@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Household bills</title>
+<html lang="en" data-look="a"><head><meta charset="utf-8"><title>Household bills</title>
 <meta name="description" content="Snap household bills, check them and keep them as PDFs on this phone."><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Household bills"><meta name="theme-color" content="#1b3596" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1a2b73" media="(prefers-color-scheme:dark)">
@@ -95,27 +95,108 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 #wise{margin:2px 0 12px;font-size:16px;font-weight:500;color:var(--green)}#hi{margin:0;font-size:20px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 #by{margin:14px 0 0;text-align:center;font-weight:500}
 #top:not(.sub) h1{font-family:"Righteous","Hanken Grotesk",system-ui,sans-serif;font-weight:400;font-size:27px;letter-spacing:0;line-height:1.3}@media(max-width:350px){#top:not(.sub) h1{font-size:22px}}#quick>*{justify-content:flex-start}
-/* the royal blue and gold look */
+/* three looks, chosen in Settings: a royal blue and gold, b clean green, c bright colour buttons */
 /* shared by every look */
 #sum{grid-auto-columns:auto;justify-content:space-between}#sum b{font-size:18px;letter-spacing:-.02em}
 #quick>*{box-shadow:var(--sh)}.card,.group,#trio button{box-shadow:var(--sh)}
-:root{--bg:light-dark(#eff3fb,#0f1322);--paper:light-dark(#fff,#1a2036);--fill:light-dark(#e3e9f7,#273052);--line:light-dark(#dfe5f3,#2e3859);--ink:light-dark(#1b3596,#b5c5ff);--main:light-dark(#1b3596,#4560d6);--band:light-dark(#1b3596,#1a2b73);--gold:#ffc233;--text:light-dark(#121a33,#eef1fb);--soft:light-dark(#55607d,#a9b3cf);--r:16px;--sh:0 1px 2px #1b35960f,0 4px 14px #1b35960d}
-#top{background:var(--band);color:#fff}#addcat{background:#ffffff1f!important;border-color:#ffffff4d!important;color:#fff!important}
-#hi,#wise{background:var(--band);color:#fff;margin:0 -16px;padding:6px 16px 0;box-shadow:none}#hi{margin-top:-4px;font-size:21px}#wise{color:var(--gold);padding:2px 16px 14px;font-weight:700}
-#slim{width:calc(100% + 32px);margin:0 -16px 16px;padding:4px 16px 20px;border-radius:0 0 26px 26px;background:var(--band);color:#cfd9ff}#sum{background:#ffffff1a;border-radius:16px;padding:12px 16px}#slimgo:not([hidden]){background:var(--gold);color:#17235c;min-height:70px;border-radius:16px;width:66px;font-size:13px}#sum b{font-size:18px}
-#scanb{background:var(--gold);border-color:var(--gold);color:#17235c;box-shadow:0 6px 16px #d9960030}
-#quick span{background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);border-radius:50%;width:48px;height:48px}#quick>*{font-weight:700}
-#trio button{background:var(--paper);border-color:var(--paper);color:var(--text)}#trio svg{color:var(--c)}
-#snapl span{background:var(--gold);color:#17235c}
-.band:not(.sub){background:light-dark(#dbe4fb,#2a3768);color:var(--ink);font-size:15px}
-.scat{display:inline-block;width:fit-content;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:8px;padding:2px 9px;margin-bottom:3px;font-size:15px}.scat.none{background:var(--fill)}.srow b{display:grid}.srow .num{font-weight:700}
-#stmt,#bills,#print,#warr,#share,#chart,#dups,#help,#settings,#bill{padding-top:12px}
-/* the blue top runs to both edges on wide screens */
-@media(min-width:680px){#hi,#wise{box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}#slim{border-radius:0;box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}}
-#hi,#wise{margin-left:calc(-16px - var(--sl));margin-right:calc(-16px - var(--sr));padding-left:calc(16px + var(--sl));padding-right:calc(16px + var(--sr))}#wise{margin-top:-1px;padding-top:3px}#slim{width:calc(100% + 32px + var(--sl) + var(--sr));margin:-1px calc(-16px - var(--sr)) 16px calc(-16px - var(--sl));padding:5px calc(16px + var(--sr)) 20px calc(16px + var(--sl))}
-.hero{background:var(--band)}#bars .now i{background:var(--gold)}#bars .now{color:var(--gold)}
-#setup{padding-top:12px}#upd{margin-top:12px!important}
-</style></head><body>
+/* look a */
+:root:where([data-look=a]){--bg:light-dark(#eff3fb,#0f1322);--paper:light-dark(#fff,#1a2036);--fill:light-dark(#e3e9f7,#273052);--line:light-dark(#dfe5f3,#2e3859);--ink:light-dark(#1b3596,#b5c5ff);--main:light-dark(#1b3596,#4560d6);--band:light-dark(#1b3596,#1a2b73);--gold:#ffc233;--text:light-dark(#121a33,#eef1fb);--soft:light-dark(#55607d,#a9b3cf);--r:16px;--sh:0 1px 2px #1b35960f,0 4px 14px #1b35960d}
+:where([data-look=a]) #top{background:var(--band);color:#fff}
+:where([data-look=a]) #addcat{background:#ffffff1f!important;border-color:#ffffff4d!important;color:#fff!important}
+:where([data-look=a]) #hi,:where([data-look=a]) #wise{background:var(--band);color:#fff;margin:0 -16px;padding:6px 16px 0;box-shadow:none}
+:where([data-look=a]) #hi{margin-top:-4px;font-size:21px}
+:where([data-look=a]) #wise{color:var(--gold);padding:2px 16px 14px;font-weight:700}
+:where([data-look=a]) #slim{width:calc(100% + 32px);margin:0 -16px 16px;padding:4px 16px 20px;border-radius:0 0 26px 26px;background:var(--band);color:#cfd9ff}
+:where([data-look=a]) #sum{background:#ffffff1a;border-radius:16px;padding:12px 16px}
+:where([data-look=a]) #slimgo:not([hidden]){background:var(--gold);color:#17235c;min-height:70px;border-radius:16px;width:66px;font-size:13px}
+:where([data-look=a]) #sum b{font-size:18px}
+:where([data-look=a]) #scanb{background:var(--gold);border-color:var(--gold);color:#17235c;box-shadow:0 6px 16px #d9960030}
+:where([data-look=a]) #quick span{background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);border-radius:50%;width:48px;height:48px}
+:where([data-look=a]) #quick>*{font-weight:700}
+:where([data-look=a]) #trio button{background:var(--paper);border-color:var(--paper);color:var(--text)}
+:where([data-look=a]) #trio svg{color:var(--c)}
+:where([data-look=a]) #snapl span{background:var(--gold);color:#17235c}
+:where([data-look=a]) .band:not(.sub){background:light-dark(#dbe4fb,#2a3768);color:var(--ink);font-size:15px}
+:where([data-look=a]) .scat{display:inline-block;width:fit-content;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:8px;padding:2px 9px;margin-bottom:3px;font-size:15px}
+:where([data-look=a]) .scat.none{background:var(--fill)}
+:where([data-look=a]) .srow b{display:grid}
+:where([data-look=a]) .srow .num{font-weight:700}
+:where([data-look=a]) #stmt,:where([data-look=a]) #bills,:where([data-look=a]) #print,:where([data-look=a]) #warr,:where([data-look=a]) #share,:where([data-look=a]) #chart,:where([data-look=a]) #dups,:where([data-look=a]) #help,:where([data-look=a]) #settings,:where([data-look=a]) #bill{padding-top:12px}
+:where([data-look=a]) #hi,:where([data-look=a]) #wise{margin-left:calc(-16px - var(--sl));margin-right:calc(-16px - var(--sr));padding-left:calc(16px + var(--sl));padding-right:calc(16px + var(--sr))}
+:where([data-look=a]) #wise{margin-top:-1px;padding-top:3px}
+:where([data-look=a]) #slim{width:calc(100% + 32px + var(--sl) + var(--sr));margin:-1px calc(-16px - var(--sr)) 16px calc(-16px - var(--sl));padding:5px calc(16px + var(--sr)) 20px calc(16px + var(--sl))}
+:where([data-look=a]) .hero{background:var(--band)}
+:where([data-look=a]) #bars .now i{background:var(--gold)}
+:where([data-look=a]) #bars .now{color:var(--gold)}
+:where([data-look=a]) #setup{padding-top:12px}
+:where([data-look=a]) #upd{margin-top:12px!important}
+@media(min-width:680px){
+:where([data-look=a]) #hi,:where([data-look=a]) #wise{box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
+:where([data-look=a]) #slim{border-radius:0;box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
+}
+/* look b */
+:root:where([data-look=b]){--bg:light-dark(#fff,#0e1512);--paper:light-dark(#fff,#151e1a);--fill:light-dark(#eef4f1,#22302a);--line:light-dark(#d9e3de,#2c3b34);--ink:light-dark(#0b5d43,#7fd9b4);--main:light-dark(#0c3b2e,#2b7d61);--text:light-dark(#12201a,#edf4f0);--soft:light-dark(#56655e,#a5b5ad);--r:10px;--sh:0 0 0 1px var(--line)}
+:where([data-look=b]) button,:where([data-look=b]) .btn,:where([data-look=b]) input,:where([data-look=b]) select{border-radius:8px}
+:where([data-look=b]) #slim{background:light-dark(#e6f3ed,#1b3329);color:var(--soft);border-radius:10px;padding:16px 12px 16px 18px;}
+:where([data-look=b]) #sum b{color:var(--text);font-size:19px}
+:where([data-look=b]) #sum>span+span{border-color:light-dark(#bcd9cd,#37584a)}
+:where([data-look=b]) #slimgo:not([hidden]){background:var(--paper);color:var(--ink);border-radius:8px}
+:where([data-look=b]) #quick{gap:0;background:var(--paper);border-radius:10px;box-shadow:var(--sh);overflow:hidden}
+:where([data-look=b]) #quick>*{box-shadow:none;border-radius:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+:where([data-look=b]) #quick>:nth-child(3n){border-right:0}
+:where([data-look=b]) #quick>:nth-child(n+4){border-bottom:0}
+:where([data-look=b]) #quick span{background:none;color:var(--c);height:34px}
+:where([data-look=b]) #quick svg{width:30px;height:30px}
+:where([data-look=b]) #quick>*{min-height:86px}
+:where([data-look=b]) #scanb{border-radius:10px}
+:where([data-look=b]) #trio{gap:0;box-shadow:var(--sh);border-radius:10px;overflow:hidden}
+:where([data-look=b]) #trio button{box-shadow:none;border:0;border-radius:0;background:var(--paper);color:var(--text);border-right:1px solid var(--line)}
+:where([data-look=b]) #trio button:last-child{border:0}
+:where([data-look=b]) #trio svg{color:var(--ink)}
+:where([data-look=b]) #mesave.main{background:var(--blue);border-color:var(--blue);color:var(--onc)}
+:where([data-look=b]) #addcat{border-radius:8px;--c:var(--green)}
+:where([data-look=b]) .band:not(.sub){background:none;border-bottom:2px solid var(--main);color:var(--ink);font-size:16px;padding-block:14px 8px}
+:where([data-look=b]) .scat{font-size:15px}
+:where([data-look=b]) .scat::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:currentColor;margin-right:7px}
+:where([data-look=b]) #scanb,:where([data-look=b]) #snapl span{background:light-dark(#0b6e4f,#2b8a69);border-color:#0000}
+:where([data-look=b]) .hero{background:light-dark(#0c3b2e,#17362b);border-radius:10px}
+:where([data-look=b]) .hero p,:where([data-look=b]) .hero dt,:where([data-look=b]) #bars div{color:#cfe6dc}
+:where([data-look=b]) #bars i{background:#6fbf9f}
+:where([data-look=b]) #bars .now,:where([data-look=b]) #bars .now i{color:#ffd166}
+:where([data-look=b]) #bars .now i{background:#ffd166}
+:where([data-look=b]) .way em{color:#0c3b2e}
+:where([data-look=b]) .seg button[aria-pressed=true]{background:light-dark(#fff,#35594a)}
+/* look c */
+:root:where([data-look=c]){--bg:light-dark(#f6f2f9,#150f1c);--paper:light-dark(#fff,#221a2c);--fill:light-dark(#ebe3f2,#33283f);--line:light-dark(#e6ddee,#3a2e48);--ink:light-dark(#5a2590,#d5b4ff);--main:light-dark(#5a2590,#7d45bd);--text:light-dark(#1f1429,#f5eff9);--soft:light-dark(#685b75,#b7a9c4);--r:20px;--sh:none;--tile:light-dark(#fff,#14151d)}
+:where([data-look=c]) button,:where([data-look=c]) .btn{border-radius:16px}
+:where([data-look=c]) #slim{background:var(--main);color:#ead9fb;border-radius:22px;padding:16px 14px 16px 20px}
+:where([data-look=c]) #slimgo:not([hidden]){background:#ffffff2b;border-radius:16px}
+:where([data-look=c]) #quick>*{background:var(--c);color:var(--tile);border-radius:20px;min-height:100px;font-weight:700}
+:where([data-look=c]) #quick span{background:none;color:inherit;height:38px}
+:where([data-look=c]) #quick svg{width:34px;height:34px}
+:where([data-look=c]) #scanb{background:light-dark(#c9372c,#ff8f80);border-color:#0000;color:var(--onc);border-radius:24px;min-height:80px}
+:where([data-look=c]) #snapl span{background:light-dark(#c9372c,#ff8f80);color:var(--onc)}
+:where([data-look=c]) #snapl{color:light-dark(#b62f25,#ff9d94)}
+:where([data-look=c]) #trio button{border:0;border-radius:18px;background:color-mix(in srgb,var(--c) 18%,var(--paper))}
+:where([data-look=c]) #mesave.main{background:var(--blue);border-color:var(--blue);color:var(--onc)}
+:where([data-look=c]) .band:not(.sub){background:var(--main);color:#fff;font-size:15px;padding-block:10px}
+:where([data-look=c]) .scat{display:inline-block;width:fit-content;background:var(--c);color:var(--onc);border-radius:99px;padding:2px 11px;margin-bottom:3px;font-size:14px}
+:where([data-look=c]) .scat.none{background:var(--fill);color:var(--soft)}
+:where([data-look=c]) .srow b{display:grid}
+:where([data-look=c]) .srow .num{font-weight:700}
+:where([data-look=c]) .hero{background:var(--main);border-radius:22px}
+:where([data-look=c]) .hero p,:where([data-look=c]) .hero dt,:where([data-look=c]) #bars div{color:#ead9fb}
+:where([data-look=c]) #bars i{background:#b98ae6}
+:where([data-look=c]) #bars .now{color:#ffc4bb}
+:where([data-look=c]) #bars .now i{background:#ff9d8f}
+:where([data-look=c]) .way em{color:#5a2590}
+:where([data-look=c]) .seg button[aria-pressed=true]{background:light-dark(#fff,#574268)}
+#skins{display:grid;gap:10px;margin-top:12px}#skins button{justify-content:flex-start;gap:14px;min-height:62px;padding:8px 14px;text-align:left;color:var(--text);background:var(--paper);border:2px solid var(--line);border-radius:14px;font-weight:700}#skins button>span:nth-child(2){flex:1}#skins button[aria-checked=true]{border-color:var(--ink)}#skins svg{color:var(--ink);visibility:hidden}#skins [aria-checked=true] svg{visibility:visible}.sw3{display:flex;flex:none;width:72px;height:40px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px #8884}.sw3 i{flex:1}
+</style><script>
+const LOOKS={a:['Royal blue and gold','#1b3596','#1a2b73'],b:['Clean green','#ffffff','#0e1512'],c:['Bright colour buttons','#f6f2f9','#150f1c']};
+const wear=k=>{if(!Object.hasOwn(LOOKS,k))k='a';document.documentElement.dataset.look=k;document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=LOOKS[k][i+1]);return k};
+try{wear(JSON.parse(localStorage.getItem('hb-look')))}catch{}
+</script></head><body>
 <header id="top"><div><h1 id="title">Household bills</h1><button id="addcat" class="tint violet" data-do="cats" hidden>+ Category</button></div></header>
 <div id="paper" aria-hidden="true"></div><div id="msg" role="alert" hidden></div>
 <dialog id="sure" role="alertdialog" aria-labelledby="sure-t" aria-describedby="sure-p"><h2 id="sure-t"></h2><p id="sure-p"></p><button class="full main" data-do="sureno" autofocus></button><button class="full tint red" data-do="sureyes"></button></dialog>
@@ -142,7 +223,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}th,td{t
 <section id="chart" hidden></section>
 <section id="dups" hidden></section>
 <section id="help" hidden></section>
-<section id="settings" hidden><div class="card pad" style="margin-top:0"><b style="font-size:18px">My details</b><p class="soft" style="margin:4px 0 14px">All optional. They stay on this phone.</p><form id="mine">
+<section id="settings" hidden><div class="card pad" style="margin-top:0"><b id="skins-t" style="font-size:18px">App look</b><p class="soft" style="margin-top:4px">Tap one to change the whole app.</p><div id="skins" role="radiogroup" aria-labelledby="skins-t"><button type="button" role="radio" aria-checked="false" data-skin="a"><span class="sw3"><i style="background:#1b3596"></i><i style="background:#ffc233"></i><i style="background:#eff3fb"></i></span><span>Royal blue and gold</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button><button type="button" role="radio" aria-checked="false" data-skin="b"><span class="sw3"><i style="background:#ffffff"></i><i style="background:#0b6e4f"></i><i style="background:#e6f3ed"></i></span><span>Clean green</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button><button type="button" role="radio" aria-checked="false" data-skin="c"><span class="sw3"><i style="background:#5a2590"></i><i style="background:#c9372c"></i><i style="background:#1d56b5"></i></span><span>Bright colour buttons</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div></div><div class="card pad"><b style="font-size:18px">My details</b><p class="soft" style="margin:4px 0 14px">All optional. They stay on this phone.</p><form id="mine">
 <label>Name<input data-me="name" maxlength="80" autocomplete="name" autocapitalize="words"></label><label>Phone<input data-me="phone" type="tel" maxlength="40" autocomplete="tel"></label><label>Email<input data-me="email" type="email" maxlength="120" autocomplete="email" autocapitalize="none"></label><label>Address<textarea data-me="address" rows="3" maxlength="240" autocomplete="street-address"></textarea></label>
 <label class="sw"><input type="checkbox" id="meprint"><span>Show my details on prints and PDFs<small class="soft">At the top of the Statement and the bills list</small></span></label><button class="main" id="mesave" data-ic="ok"><span role="status">Save</span></button><button type="button" class="tint red" id="meclear" data-do="meclear" data-ic="bin">Clear my details</button></form></div>
 <div class="card pad"><b>Kept private</b><p class="soft" style="margin-top:4px">Your details are not in the link, the QR code or the backup file. After changing phone, type them again.</p></div></section>
@@ -760,6 +841,8 @@ const vv=window.visualViewport,typing=()=>{const a=document.activeElement;docume
 vv?.addEventListener('resize',typing);addEventListener('focusin',typing);addEventListener('focusout',()=>setTimeout(typing,0));
 const amounts=b=>JSON.stringify([b.total==null?null:c100(b.total),b.items.map(i=>c100(i.amount)),b.adjustments.map(a=>c100(a.amount))]);
 const amtOf=k=>k.split('.').reduce((o,p)=>o?.[p],draft);
+const markSkin=()=>{for(const b of document.querySelectorAll('[data-skin]'))b.setAttribute('aria-checked',b.dataset.skin===document.documentElement.dataset.look)};markSkin();
+$('skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b){mem.set('look',wear(b.dataset.skin));markSkin()}});
 fillMe();$('mine').addEventListener('input',meLook);
 document.addEventListener('focusin',e=>{const t=e.target,k=t.dataset?.k;if(draft&&t.tagName==='INPUT'&&isAmt(k)&&!num(t.value))t.value=''});
 document.addEventListener('focusout',e=>{const k=e.target.dataset?.k;if(draft&&e.target.tagName==='INPUT'&&isAmt(k))for(const x of document.querySelectorAll(`input[data-k="${k}"]`))x.value=two(amtOf(k))});
@@ -784,7 +867,7 @@ const refresh=async()=>{if(!loaded||document.hidden||draft||busy.size)return;con
 document.addEventListener('visibilitychange',()=>refresh().catch(()=>{}).then(()=>{if(!document.hidden&&loaded&&!draft){if(!open)render();monthEnd()}}));
 /* updates. An installed app can stay open for days, so it asks for a newer version when it opens, when it comes back to the front and now and then.
    The new files are stored first; the page then reloads by itself, at the same place, only when nothing is being typed, picked, read or saved */
-const VER=41,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
+const VER=42,VERDAY='2027-01-02';let newer=0,stored=false,found=0,asked=0,asking=null,lastUse=0,picking=false,tick=Date.now();const jobsOn=new Set();
 const during=async f=>{const j={at:Date.now()};jobsOn.add(j);try{return await f()}finally{jobsOn.delete(j)}};
 const sess={get:k=>{try{return JSON.parse(sessionStorage.getItem('hb-'+k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem('hb-'+k,JSON.stringify(v))}catch{}}};
 const occupied=()=>!loaded||!!draft||busy.size>0||failed.length>0||picking||!!hold||[...jobsOn].some(j=>Date.now()-j.at<6e5)||!!document.querySelector('dialog[open]')||!!$('msg').querySelector('button:not([data-do=ok])')&&!$('msg').hidden||/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');
